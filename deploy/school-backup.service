@@ -1,0 +1,21 @@
+[Unit]
+Description=School PostgreSQL snapshot with uploaded files
+After=postgresql.service network-online.target
+
+[Service]
+Type=oneshot
+User=school
+Group=school
+WorkingDirectory=/srv/school
+EnvironmentFile=/etc/school.env
+EnvironmentFile=-/etc/school-backup.env
+StateDirectory=school-backups
+StateDirectoryMode=0700
+CacheDirectory=school-backups
+Environment=RESTIC_CACHE_DIR=/var/cache/school-backups
+UMask=0077
+ExecStart=/srv/school/.venv/bin/python -m backend.backup --directory /var/lib/school-backups --rotate
+ExecStartPost=/bin/sh /srv/school/deploy/offsite.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict

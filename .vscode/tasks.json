@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build React",
+      "type": "shell",
+      "command": "npm.cmd --prefix frontend run build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run school",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "args": [
+        "run.py"
+      ],
+      "dependsOn": "Build React",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Check school release",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "args": [
+        "release_checks.py"
+      ],
+      "group": "test",
+      "problemMatcher": [],
+      "dependsOn": "Build React"
+    },
+    {
+      "label": "Verify local backup",
+      "type": "process",
+      "command": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "backend.restore_check"
+      ],
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

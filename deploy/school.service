@@ -1,0 +1,22 @@
+[Unit]
+Description=Bhawani Vidyapeeth website
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=school
+Group=school
+WorkingDirectory=/srv/school
+EnvironmentFile=/etc/school.env
+Environment=ENVIRONMENT=production
+ExecStart=/srv/school/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8015 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

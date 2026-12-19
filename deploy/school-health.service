@@ -1,0 +1,14 @@
+[Unit]
+Description=Check the public school page and database connection
+After=network-online.target school.service
+
+[Service]
+Type=oneshot
+User=school
+WorkingDirectory=/srv/school
+EnvironmentFile=/etc/school.env
+ExecStart=/srv/school/.venv/bin/python -m backend.monitor
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

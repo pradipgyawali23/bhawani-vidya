@@ -1,0 +1,5 @@
+extend-exclude = ["backend/venv", "New folder", ".local"]
+
+[lint.flake8-bugbear]
+# FastAPI reads these dependency declarations when it registers routes.
+extend-immutable-calls = ["fastapi.Depends"]

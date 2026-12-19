@@ -1,0 +1,231 @@
+:root { --hero-bottom-gap: 20px; }
+/* Match the inset photo's former height plus one CSS centimetre. */
+.hero,
+.gallery-hero {
+  --frame: clamp(258px, min(67svh, 34.71vw, 100svh - 260px), 484px);
+  min-height: calc(var(--frame) + 1cm);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  padding-block: 24px;
+  background: var(--navy);
+}
+.hero .intro {
+  padding: 0;
+}
+.hero .intro h1 {
+  font-size: clamp(34px, min(5vw, 10svh), 76px);
+  margin: 18px 0;
+  line-height: 1.07;
+}
+.hero .intro p {
+  max-width: min(435px, 44%);
+  font-size: clamp(16px, 1.34vw, 18px);
+  line-height: 1.52;
+}
+.intro .actions {
+  margin-top: 20px;
+  gap: 24px;
+}
+.intro .btn {
+  padding: 13px 19px;
+}
+.hero .photo {
+  position: absolute;
+  inset: 0 0 0 40%;
+  height: auto;
+}
+.hero .photo img,
+.school-gallery .gallery-hero img {
+  object-fit: cover;
+  object-position: 50% 10%;
+  pointer-events: none;
+}
+.hero .photo img[aria-hidden="true"] {
+  opacity: 0;
+}
+/* Fade the outgoing photo over an opaque one so the navy never flashes through. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .photo .leaving {
+    z-index: 1;
+    animation: banner-fade 1s ease-in-out;
+  }
+}
+@keyframes banner-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.hero .photo:after {
+  z-index: 2;
+  pointer-events: none;
+}
+.hero .slidebar {
+  z-index: 3;
+  inset: auto 4% 16px auto;
+  gap: 8px;
+  background: none;
+}
+.hero .slidebar button {
+  min-height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  background: #09274ad9;
+  border: 1px solid #ffffffad;
+  color: white;
+  padding: 8px;
+}
+.hero .slidebar span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.quick {
+  padding-top: var(--hero-bottom-gap);
+  margin-bottom: 22px;
+  gap: 12px;
+}
+.quick a {
+  justify-content: center;
+  text-align: center;
+  padding: 15px 16px;
+  border: 1px solid #dae6f2;
+  background: #f5f9fe;
+}
+.quick a:hover {
+  background: #e6f0fb;
+  opacity: 1;
+}
+:lang(ne) .hero .intro h1 {
+  font-size: clamp(30px, min(4vw, 7.4svh), 58px);
+  line-height: 1.22;
+}
+@media (min-width: 761px) and (max-height: 730px) {
+  .head {
+    height: 64px;
+  }
+  .top .row {
+    height: 36px;
+  }
+  .hero,
+  .gallery-hero {
+    --frame: clamp(258px, min(68svh, 34.71vw, 100svh - 187px), 484px);
+  }
+  .hero {
+    padding-block: 15px;
+  }
+  .hero .intro h1 {
+    margin: 11px 0;
+  }
+  .hero .intro p {
+    font-size: 16px;
+  }
+  .intro .actions {
+    margin-top: 16px;
+  }
+  :root { --hero-bottom-gap: 6px; }
+  .quick {
+    margin-bottom: 16px;
+  }
+  .quick a {
+    padding-block: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  .gallery-hero {
+    --photo-height: calc(min(66.75vw, clamp(170px, 36svh, 380px)) + 1cm);
+    min-height: 0;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    padding: 22px 0 0;
+  }
+  .hero .intro p {
+    max-width: 100%;
+  }
+  .hero .intro h1 {
+    font-size: clamp(30px, 9vw, 42px);
+    line-height: 1.07;
+    margin: 11px 0;
+  }
+  .intro .actions {
+    margin-top: 14px;
+    gap: 16px;
+  }
+  .hero .photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: var(--photo-height);
+  }
+  .hero .photo img,
+  .school-gallery .gallery-hero img {
+    object-position: center;
+  }
+  .hero .photo:after {
+    background: linear-gradient(var(--navy), transparent 24%);
+  }
+  .intro .btn {
+    padding: 12px;
+  }
+  :root { --hero-bottom-gap: 14px; }
+  .quick {
+    gap: 8px;
+  }
+  .quick a {
+    padding: 10px 8px;
+  }
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+:root {
+  --hero-blue-share: 35%;
+  --hero-photo-share: calc(100% - var(--hero-blue-share));
+}
+#root :is(.hero, .gallery-hero, .updates-banner) {
+  --hero-blue: var(--school-secondary, #124d89);
+  background-color: var(--hero-blue);
+}
+[data-school-theme] #root .hero .photo:after,
+#root .hero .photo:after,
+#root .gallery-hero > button::after {
+  background: linear-gradient(90deg, var(--hero-blue), transparent 23%);
+}
+@media (min-width: 761px) {
+  #root .hero .photo { inset-inline: var(--hero-blue-share) 0; }
+  #root .gallery-hero { position: relative; isolation: isolate; }
+  #root .gallery-hero > button {
+    position: absolute;
+    inset: 0 0 0 var(--hero-blue-share);
+  }
+  #root .gallery-hero > div { grid-column: 1; }
+}
+@media (min-width: 701px) {
+  #root .updates-banner img { width: var(--hero-photo-share); }
+  #root .updates-banner::before {
+    background:
+      linear-gradient(to bottom, #041c37e6, #041c37ab var(--nav-height), transparent calc(var(--nav-height) + 48px)),
+      linear-gradient(90deg, var(--hero-blue) var(--hero-blue-share), transparent calc(var(--hero-blue-share) + 22%));
+  }
+}
+#root :is(.hero .intro, .gallery-hero > div, .updates-copy) {
+  text-shadow: 0 1px 3px #071e38, 0 2px 12px #071e38;
+}
+#root .hero .intro .btn { text-shadow: none; }
+@media (max-width: 760px) {
+  [data-school-theme] #root .hero .photo:after,
+  #root .hero .photo:after,
+  #root .gallery-hero > button::after {
+    background: linear-gradient(var(--hero-blue) var(--hero-blue-share), transparent calc(var(--hero-blue-share) + 22%));
+  }
+}

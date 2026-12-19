@@ -1,0 +1,231 @@
+.staff-portal {
+  padding-block: 30px 55px;
+  min-height: 62vh;
+}
+.staff-portal h1 {
+  font-size: clamp(36px, 4vw, 56px);
+  margin: 12px 0 16px;
+}
+.staff-portal h2 {
+  font-size: clamp(23px, 2.6vw, 32px);
+  margin: 8px 0 18px;
+}
+.staff-portal h3 {
+  font-size: 22px;
+  margin: 6px 0 12px;
+}
+.staff-portal .login-box {
+  max-width: 520px;
+  margin-top: 22px;
+}
+.staff-portal :is(input, select, textarea) {
+  font-size: 16px;
+  min-width: 0;
+}
+.staff-portal input[type="checkbox"] {
+  display: inline-block;
+  width: auto;
+  margin-right: 8px;
+}
+.staff-portal label {
+  font-weight: 600;
+}
+.desk-heading,
+.staff-actions,
+.desk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.desk-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.desk-heading > * {
+  min-width: 0;
+}
+.desk-tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+  margin: 0 0 23px;
+}
+.desk-tabs button {
+  background: white;
+  color: var(--blue);
+  border-radius: 6px 6px 0 0;
+  border-bottom: 3px solid transparent;
+  padding: 11px 18px;
+}
+.desk-tabs [aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+  border-color: var(--gold);
+}
+.office-grid,
+.metric-list,
+.inbox-grid,
+.inbox-search {
+  display: grid;
+  align-items: start;
+  gap: 22px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.office-grid > * {
+  min-width: 0;
+}
+.metric-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.metric-list button {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  background: #f1f6fb;
+  color: var(--navy);
+  border: 1px solid #dce5ef;
+  padding: 18px 22px;
+  gap: 6px;
+  border-radius: 10px;
+  height: 100%;
+}
+.metric-list b {
+  font-size: 40px;
+}
+.metric-list button:last-child {
+  background: #fff6e1;
+  border-color: #f3dfaf;
+}
+.desk-panel,
+.draft {
+  border: 1px solid var(--line);
+  padding: 22px;
+  border-radius: 12px;
+  min-width: 0;
+}
+.desk-panel table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.desk-panel th,
+.desk-panel td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.desk-panel :is(th, td):not(:first-child) {
+  text-align: right;
+}
+.desk-panel form {
+  border: none;
+  margin: 12px 0 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.inbox-grid {
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+}
+.inbox-search {
+  grid-template-columns: 2fr 1fr;
+}
+.inbox-list {
+  max-height: 80vh;
+  overflow: auto;
+  padding: 5px;
+}
+.staff-portal .recent-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  line-height: 1.5;
+  text-align: left;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  padding: 14px 12px;
+}
+.recent-row[aria-pressed="true"] {
+  border-left: 4px solid var(--gold);
+  background: #eef5fc;
+}
+.staff-portal .recent-row + .ghost {
+  margin-top: 16px;
+}
+.draft,
+.staff-feedback {
+  background: #f1f7ff;
+  border-left: 4px solid var(--blue);
+  margin: 0 0 18px;
+  padding: 14px 18px;
+}
+.staff-feedback {
+  position: sticky;
+  top: 6px;
+  z-index: 4;
+  font-weight: 600;
+}
+.audit-line {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.staff-portal summary {
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+.staff-portal button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.staff-portal .ghost {
+  border: 1px solid #95b0cd;
+  background: white;
+  color: var(--blue);
+}
+@media (max-width: 840px) {
+  .office-grid,
+  .inbox-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metric-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .inbox-list {
+    max-height: 220px;
+  }
+  .desk-tabs button {
+    padding: 9px 11px;
+  }
+  .staff-portal :is(form, article, .desk-panel) {
+    padding: 15px;
+  }
+  .staff-portal .desk-panel form {
+    padding: 12px 0;
+  }
+  .desk-panel :is(td, th) {
+    font-size: 13px;
+    padding: 8px 4px;
+  }
+  .metric-list button {
+    padding: 13px;
+  }
+  .inbox-search {
+    gap: 6px;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  .desk-panel table {
+    table-layout: fixed;
+  }
+  .desk-panel th:first-child {
+    width: 43%;
+  }
+  .desk-panel th:nth-child(2) {
+    width: 21%;
+  }
+}

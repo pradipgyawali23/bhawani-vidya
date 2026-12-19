@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily school backup in Nepal time
+
+[Timer]
+OnCalendar=*-*-* 02:15:00 Asia/Kathmandu
+Persistent=true
+Unit=school-backup.service
+
+[Install]
+WantedBy=timers.target

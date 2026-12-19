@@ -1,0 +1,17 @@
+.local/
+node_modules/
+dist/
+__pycache__/
+.env
+*.log
+*.dump
+*.partial
+.env.*
+!.env.example
+*.key
+*.pem
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+backend/venv/

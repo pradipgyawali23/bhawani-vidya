@@ -1,0 +1,10 @@
+[Unit]
+Description=Check school service every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=school-health.service
+
+[Install]
+WantedBy=timers.target
