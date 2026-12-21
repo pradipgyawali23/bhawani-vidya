@@ -3,6 +3,7 @@ from psycopg.types.json import Jsonb
 from ...core.dependencies import administrator, identity
 from ...database.session import connect
 from ..audit.service import audit
+from ..academics.records import synchronize
 from .schema import Message, StudentRecord
 
 router = APIRouter()
@@ -50,7 +51,10 @@ def read(uid):
 
 @router.get("/api/student/me")
 def own_record(actor=Depends(student)):
-    return read(actor["id"])
+    result=read(actor["id"])
+    with connect() as db:
+        result["history"]=synchronize(db,actor["id"],result["record"])
+    return result
 
 
 @router.get("/api/admin/students/{uid}")

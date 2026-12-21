@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -39,7 +40,7 @@ async def housekeeping():
 
 @asynccontextmanager
 async def lifespan(app):
-    if os.getenv("ENVIRONMENT", "development") == "development":
+    if not production:
         configure_local()
     if len(os.getenv("SESSION_SECRET", "")) < 32:
         raise RuntimeError("Set SESSION_SECRET to at least 32 characters.")
@@ -48,13 +49,14 @@ async def lifespan(app):
     with connect() as db:
         initialize(db)
     cleanup()
-    task = asyncio.create_task(housekeeping())
+    task = None if os.getenv("VERCEL") == "1" else asyncio.create_task(housekeeping())
     try:
         yield
     finally:
-        task.cancel()
-        with suppress(asyncio.CancelledError):
-            await task
+        if task is not None:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
 
 
 app = FastAPI(
@@ -66,11 +68,30 @@ app = FastAPI(
 app.add_middleware(GZipMiddleware, minimum_size=1000, compresslevel=5)
 app.add_middleware(
     TrustedHostMiddleware,
-    allowed_hosts=[urlsplit(public_url).hostname]
+    allowed_hosts=[
+        host for host in [
+            urlsplit(public_url).hostname,
+            "bhawani-backend.vercel.app",
+            os.getenv("VERCEL_URL"),
+        ] if host
+    ]
     if production
     else ["127.0.0.1", "localhost", "testserver", "[::1]"],
 )
 
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://frontend-lac-nu-46.vercel.app",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.add_exception_handler(RequestValidationError, validation_error)
 app.middleware("http")(headers)
@@ -95,4 +116,15 @@ def health():
 if not production:
     configure_docs(app)
 
-app.mount("/", StaticFiles(directory=here.parents[1] / "frontend/dist", html=True))
+frontend_dist = here.parents[1] / "frontend/dist"
+
+if frontend_dist.is_dir() and not production:
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True))
+else:
+    @app.get("/", include_in_schema=False)
+    def root():
+        return {
+            "name": "Bhawani Vidyapeeth School API",
+            "status": "running",
+            "health": "/api/health",
+        }

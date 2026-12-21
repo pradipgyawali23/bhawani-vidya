@@ -11,7 +11,7 @@
 }
 #academic-links {
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
 }
 .academic-page {
   padding-top: 0;
@@ -56,7 +56,7 @@
 .level-guide figure {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--ui-radius);
   margin: 0;
   min-height: 300px;
 }
@@ -152,7 +152,7 @@
   overflow: hidden;
   padding: clamp(20px, 2vw, 32px);
   border: 1px solid var(--study-border);
-  border-radius: 16px;
+  border-radius: var(--ui-radius);
   background: linear-gradient(
     125deg,
     var(--study-tint),
@@ -180,7 +180,7 @@
   color: #10284d;
   padding: 7px;
   box-sizing: content-box;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
 }
 .study-options h3 {
   font-size: clamp(24px, 2vw, 32px);
@@ -193,7 +193,7 @@ nav.academic-tools {
   margin: 28px 0 0;
   gap: 0;
   background: var(--school-secondary, #124d89);
-  border-radius: 14px;
+  border-radius: var(--ui-radius);
   overflow: hidden;
 }
 #root .academic-tools a {

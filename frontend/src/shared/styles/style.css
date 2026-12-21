@@ -121,7 +121,7 @@ button {
   min-height: 44px;
   padding: 12px 20px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   cursor: pointer;
 }
 .burger {
@@ -282,7 +282,7 @@ h3 {
 article,
 form {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   padding: 25px;
   margin-bottom: 15px;
 }
@@ -298,7 +298,7 @@ form {
   display: block;
   width: 100%;
   max-width: 680px;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
 }
 figure {
   margin: 0;
@@ -308,7 +308,7 @@ textarea,
 select {
   display: block;
   border: 1px solid #bbc9da;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   width: 100%;
   padding: 11px;
   margin: 6px 0 18px;

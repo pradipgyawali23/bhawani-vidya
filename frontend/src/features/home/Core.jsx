@@ -1,3 +1,4 @@
+import { schoolPhoto } from "../gallery/schoolLife";
 import { Topic, local, useAboutSection } from "../about/AboutSections";
 import { Profiles } from "../community/Social";
 import { Sample, SampleStaff, SampleCommittee } from "./Showcase";
@@ -10,7 +11,7 @@ import { Entry, schedule, today } from "../school/School";
 export const first = (posts, type) => posts.find((p) => p.section === type);
 export const address = t("Khanigaun, Phalewas–5, Parbat");
 export const map =
-  "https://www.google.com/maps/search/?api=1&query=Bhawani+Vidyapeeth+Secondary+School+Khanigaun+Parbat";
+  "https://www.google.com/maps/dir/?api=1&destination=28.1677635%2C83.6524773";
 export function ContactInfo({ posts, footer = false }) {
   const phone = first(posts, "School phone")?.title,
     email = first(posts, "School email")?.title;
@@ -260,11 +261,11 @@ export function About({ posts }) {
         </div>
         <a href="#Gallery" className="about-campus">
           <img
-            src="/campus-680.webp"
-            srcSet="/campus-360.webp 360w, /campus-520.webp 520w, /campus-680.webp 680w"
+            src="/school-life/0.webp"
+            srcSet="/school-life/0-small.webp 520w, /school-life/0.webp 973w"
             sizes="(max-width:760px) 89vw, 45vw"
             fetchPriority="high"
-            alt={t("Morning assembly")}
+            alt={schoolPhoto(0).alt}
           />
           <span>{t("Photo gallery")}</span>
         </a>

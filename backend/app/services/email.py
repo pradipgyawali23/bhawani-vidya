@@ -31,6 +31,8 @@ def send(item):
         if item["kind"] == "alert"
         else "Your enquiry at Shree Bhawani Vidyapeeth Secondary School"
     )
+    if item["kind"] == "reset":
+        msg["Subject"] = "Bhawani Vidyapeeth password reset"
     msg["From"] = os.environ["MAIL_FROM"]
     msg["To"] = item["recipient"]
     msg.set_content(item["body"])

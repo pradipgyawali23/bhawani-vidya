@@ -38,7 +38,7 @@ def run_checks():
 
         def sign_in(row):
             result = client.post(
-                login, json={k: row[k] for k in ("email", "password")}
+                login, json=dict(email=row["email"], password=row["password"], new_password=token_hex(12))
             ).raise_for_status()
             assert (
                 "HttpOnly" in result.headers["set-cookie"]
@@ -144,8 +144,9 @@ def run_checks():
         editor_cookie = client.cookies.get(COOKIE)
         sign_in(admin)
         settings = {"site_title": "School", "description": "School description"}
+        theme = client.get("/api/settings/public").raise_for_status().json()["theme"]
         client.put("/api/admin/settings", json=settings).raise_for_status()
-        assert client.get("/api/settings/public").json() == settings
+        assert client.get("/api/settings/public").json() == {**settings, "theme": theme}
         for row in [admin, ed]:
             update = {k: v for k, v in row.items() if k not in {"password", "id"}}
             update["active"] = False

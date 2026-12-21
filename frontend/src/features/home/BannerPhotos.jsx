@@ -1,3 +1,4 @@
+import { schoolPhoto } from "../gallery/schoolLife";
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { t } from "../../i18n/i18n";
@@ -7,8 +8,9 @@ const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 export default function BannerPhotos({ posts }) {
   const slides = [
-    { title: t("Morning assembly"), link: "/campus-680.webp" },
+    { title: schoolPhoto(14).alt, link: "/school-life/14.webp" },
     ...posts.filter((p) => p.section === "Banner" && p.link),
+    ...[10, 19, 5].map(id => ({ title: schoolPhoto(id).alt, link: schoolPhoto(id).url })),
     ...posts
       .filter((p) => p.demo && p.section === "News" && p.files[0])
       .map((p) => ({
@@ -90,7 +92,7 @@ export default function BannerPhotos({ posts }) {
           fetchPriority={i === 0 ? "high" : "low"}
           srcSet={
             i === 0
-              ? "/campus-360.webp 360w, /campus-520.webp 520w, /campus-680.webp 680w"
+              ? "/school-life/14-small.webp 520w, /school-life/14.webp 1498w"
               : undefined
           }
           sizes="(max-width:760px) 100vw,60vw"

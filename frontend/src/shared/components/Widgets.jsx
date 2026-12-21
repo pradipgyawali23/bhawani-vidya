@@ -24,7 +24,7 @@ export const imagesOf = (post) =>
   post.files.filter((file) => file.kind === "image");
 
 export function Photo({ file, large = false }) {
-  if (file.url) return <img src={file.url} alt={file.alt} loading="lazy" />;
+  if (file.url) return <img src={large ? file.url : file.thumbnail || file.url} alt={file.alt} loading={large ? "eager" : "lazy"} />;
   const src = fileUrl(file);
   return (
     <img

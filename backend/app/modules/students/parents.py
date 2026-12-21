@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from ...core.dependencies import administrator, identity
 from ...database.session import connect
 from ..audit.service import audit
+from ..academics.records import synchronize
 from .schema import Message, StudentRecord
 
 router = APIRouter()
@@ -47,6 +48,7 @@ def family(uid, admin=False):
             for child in children:
                 if not child["record"]:
                     child["record"] = StudentRecord(revision=0).model_dump()
+                child["history"]=synchronize(db,child["id"],child["record"])
         return {"children": children, "messages": messages}
 
 

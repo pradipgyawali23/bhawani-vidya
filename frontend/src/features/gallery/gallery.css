@@ -124,6 +124,16 @@
   background: linear-gradient(transparent, #04162ade);
   font-size: 14px;
 }
+@media (min-width: 761px) {
+  .gallery-hero > button > span {
+    background: none;
+  }
+  #root .school-gallery .gallery-hero > button::after {
+    background:
+      linear-gradient(90deg, var(--hero-blue), transparent 23%),
+      linear-gradient(to top, #04162ade, transparent 84px);
+  }
+}
 .gallery-controls {
   --control-size: 36px;
   margin: 7px 0 10px;
@@ -135,7 +145,7 @@
   min-height: var(--control-size);
   padding: 0 14px;
   font-size: 14px;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .gallery-controls svg {
   width: 17px;
@@ -147,7 +157,7 @@
   padding: 0 12px;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   margin: 0;
 }
 .gallery-controls label:focus-within {
@@ -176,7 +186,7 @@
   color: var(--text);
   border: 1px solid var(--line);
   gap: 8px;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
 }
 .gallery-chips {
   flex-wrap: wrap;
@@ -185,7 +195,7 @@
 .gallery-chips button {
   min-height: 36px;
   padding: 7px 16px;
-  border-radius: 30px;
+  border-radius: var(--ui-radius);
   font-size: 14px;
 }
 .school-gallery button[aria-pressed="true"],
@@ -213,7 +223,7 @@
   gap: 20px;
 }
 .school-gallery .album {
-  border-radius: 16px;
+  border-radius: var(--ui-radius);
   box-shadow: 0 4px 16px #09274a0a;
   border: 1px solid var(--line);
 }
@@ -235,7 +245,7 @@
   right: 12px;
   top: 12px;
   padding: 5px 10px;
-  border-radius: 20px;
+  border-radius: var(--ui-radius);
   background: #061c33db;
   font-size: 13px;
 }
@@ -287,13 +297,29 @@
 .gallery-shots button {
   aspect-ratio: 1.45;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
 }
 .gallery-shots.wide button {
   aspect-ratio: 2.25;
 }
 .gallery-shots.wide img {
   object-fit: contain;
+}
+@media (min-width: 900px) {
+  .gallery-shots:not(.wide) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .gallery-shots:not(.wide) button {
+    grid-column: span 4;
+    aspect-ratio: auto;
+    height: clamp(185px, 18vw, 310px);
+  }
+  .gallery-shots:not(.wide) button:nth-child(6n + 1) {
+    grid-column: span 8;
+    grid-row: span 2;
+    height: 100%;
+  }
 }
 .gallery-more {
   display: flex;

@@ -52,7 +52,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   margin-top: 10px;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   overflow: hidden;
   font-size: 13px;
 }
@@ -77,14 +77,14 @@
 .theme-demo > div:last-child > div {
   padding: 12px;
   background: var(--school-surface);
-  border-radius: 7px;
+  border-radius: var(--ui-radius);
 }
 .theme-demo b {
   display: block;
   background: var(--school-primary);
   color: var(--on-primary);
   padding: 6px;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   line-height: 1.4;
 }
 @media (max-width: 1100px) {

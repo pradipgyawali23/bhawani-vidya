@@ -53,7 +53,7 @@
 .desk-tabs button {
   background: white;
   color: var(--blue);
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--ui-radius) var(--ui-radius) 0 0;
   border-bottom: 3px solid transparent;
   padding: 11px 18px;
 }
@@ -88,7 +88,7 @@
   border: 1px solid #dce5ef;
   padding: 18px 22px;
   gap: 6px;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
   height: 100%;
 }
 .metric-list b {
@@ -102,7 +102,7 @@
 .draft {
   border: 1px solid var(--line);
   padding: 22px;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   min-width: 0;
 }
 .desk-panel table {

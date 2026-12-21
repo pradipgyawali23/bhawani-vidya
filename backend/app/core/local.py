@@ -8,9 +8,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 local = ROOT / ".local"
-settings = json.loads((ROOT / "local-settings.json").read_text())
-PG_PORT = int(settings["postgres"])
-WEB_PORT = int(settings["web"])
+settings_path = ROOT / "local-settings.json"
+
+if settings_path.exists() and os.getenv("VERCEL") != "1" and os.getenv("ENVIRONMENT") != "production":
+    settings = json.loads(settings_path.read_text())
+else:
+    settings = {}
+
+PG_PORT = int(settings.get("postgres", 5432))
+WEB_PORT = int(settings.get("web", 8000))
 
 
 def secret(name):
@@ -62,7 +68,7 @@ def database():
 
 
 def configure_local():
-    if os.getenv("ENVIRONMENT") == "production" or os.getenv("DATABASE_URL"):
+    if os.getenv("VERCEL") == "1" or os.getenv("ENVIRONMENT") == "production" or os.getenv("DATABASE_URL"):
         return
     database()
     if not os.getenv("ADMIN_KEY"):

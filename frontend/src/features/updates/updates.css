@@ -135,7 +135,7 @@ main.archive.updates {
   font-size: 14px;
 }
 .updates .toolbox {
-  border-radius: 14px;
+  border-radius: var(--ui-radius);
   margin-bottom: 14px;
 }
 .updates .section-top {
@@ -145,7 +145,7 @@ main.archive.updates {
   text-align: center;
   padding: clamp(24px, 4vw, 48px) 12px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--ui-radius);
   background: var(--school-surface);
 }
 .updates-empty > svg {

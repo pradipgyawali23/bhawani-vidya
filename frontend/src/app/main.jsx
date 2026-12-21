@@ -6,7 +6,7 @@ import { ShareLinks, Profiles } from "../features/community/Social";
 import { AdmissionLinks } from "../features/home/Showcase";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { Languages, LockKeyhole, LogOut, Menu, Moon, Sun, X } from "lucide-react";
+import { Languages, MapPin, LockKeyhole, LogOut, Menu, Moon, Sun, X } from "lucide-react";
 import { Inquiry } from "../features/community/Forms";
 import { api, sections } from "../services/api";
 import "../shared/styles/style.css";
@@ -57,7 +57,7 @@ function Brand() {
   return (
     <a className="brand" href="#Home">
       <span className="mark">
-        <img src="/logo.png" alt="" />
+        <img src="/school-emblem.svg" alt="" />
       </span>
       <span>
         {t("Shree Bhawani Vidyapeeth")}
@@ -135,7 +135,10 @@ function Header({ page, user, signOut, dark, switchMode }) {
       </a>
       <div className="top">
         <div className="wrap row">
-          <a href={map}>{address}</a>
+          <a className="school-directions" href={map} target="_blank" rel="noopener noreferrer">
+            <MapPin size={17} aria-hidden="true" />
+            <span>{address}, {nepali ? "नेपाल" : "Nepal"}</span>
+          </a>
           <small className="preview-note">{t("Includes sample content")}</small>
           <a className="community-link" href="#Alumni">
             {t("Alumni")}
@@ -152,24 +155,23 @@ function Header({ page, user, signOut, dark, switchMode }) {
             <LockKeyhole size={16} aria-hidden="true" />
             Login
           </a>}
-          <button
-            type="button"
-            className="language-toggle"
-            aria-label={nepali ? "Switch to English" : "नेपालीमा बदल्नुहोस्"}
-            onClick={changeLanguage}
-          >
-            <Languages size={13} aria-hidden="true" />
-            <span className="language-options" aria-hidden="true">
-              <span data-active={!nepali}>EN</span>
-              <span data-active={nepali}>ने</span>
-            </span>
-          </button>
-          <SiteSearch />
-        <button className="mode-toggle" type="button" aria-pressed={dark}
-            aria-label={nepali ? "गाढा मोड" : "Dark mode"}
-            title={dark ? "Light mode" : "Dark mode"} onClick={switchMode}>
-            {dark ? <Sun size={18}/> : <Moon size={18}/>}
-          </button>
+          <div className="navbar-tools">
+            <button
+              type="button"
+              className="language-toggle"
+              aria-label={nepali ? "Switch to English" : "नेपालीमा बदल्नुहोस्"}
+              onClick={changeLanguage}
+            >
+              <Languages size={18} aria-hidden="true" />
+              <span lang={nepali ? "en" : "ne"}>{nepali ? "English" : "नेपाली"}</span>
+            </button>
+            <SiteSearch />
+          <button className="mode-toggle" type="button" aria-pressed={dark}
+              aria-label={nepali ? "गाढा मोड" : "Dark mode"}
+              title={dark ? "Light mode" : "Dark mode"} onClick={switchMode}>
+              {dark ? <Sun size={18}/> : <Moon size={18}/>}
+            </button>
+          </div>
         </div>
       </div>
       <div className="wrap row head">

@@ -47,7 +47,7 @@ export async function api(path, method = "GET", data) {
     if (res.status === 401 && !path.startsWith("auth/"))
       window.dispatchEvent(new Event("session-ended"));
     const info = await res.json().catch(() => ({}));
-    if (typeof info.detail === "string") throw Error(info.detail);
+    if (typeof info.detail === "string") throw Object.assign(Error(info.detail), {status: res.status});
     if (info.detail?.[0]?.msg) throw Error(info.detail[0].msg);
     throw Error(
       res.status === 401

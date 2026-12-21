@@ -38,7 +38,7 @@
 .workspace button {
   font-size: 14px;
   min-height: 40px;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .workspace .rail {
   position: sticky;
@@ -66,14 +66,20 @@
   letter-spacing: -0.4px;
   padding: 0 4px;
 }
-.workspace .rail-brand img {
-  width: 41px;
+.workspace .rail-brand .rail-emblem {
+  display: block;
+  flex: 0 0 41px;
   height: 41px;
+  overflow: hidden;
   background: white;
-  object-fit: cover;
-  object-position: top;
-  padding: 3px;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
+}
+.workspace .rail-emblem img {
+  display: block;
+  width: 60px;
+  max-width: none;
+  height: auto;
+  margin-left: -7px;
 }
 .rail small {
   display: block;
@@ -170,7 +176,7 @@
     linear-gradient(95deg, #15395e 37%, #15395edb 48%, #15395e12 82%),
     url("/campus-680.webp") right 48% / 64% auto no-repeat,
     #15395e;
-  border-radius: 15px;
+  border-radius: var(--ui-radius);
   padding: 26px 30px;
   color: white;
 }
@@ -207,7 +213,7 @@
   background: white;
   color: #526680;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   font-weight: 500;
   font-size: 14px;
 }
@@ -215,7 +221,7 @@
 .quiet > svg {
   background: #e1f6ef;
   color: #128165;
-  border-radius: 11px;
+  border-radius: var(--ui-radius);
   display: grid;
   place-items: center;
   width: 44px;
@@ -247,7 +253,7 @@
 .workspace :is(form, article, .desk-panel, .shortcuts, .inbox-list) {
   background: white;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   box-shadow: 0 2px 4px #1c3a5d04;
 }
 .workspace .office-grid {
@@ -285,7 +291,7 @@
   display: inline-block;
   width: 46px;
   height: 5px;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   background: #edf2f7;
   vertical-align: middle;
   margin-right: 9px;
@@ -295,7 +301,7 @@
   display: block;
   height: 100%;
   background: #4285cf;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .quiet {
   text-align: center;
@@ -334,7 +340,7 @@
 }
 .workspace :is(input, textarea, select) {
   border-color: #cdd9e6;
-  border-radius: 7px;
+  border-radius: var(--ui-radius);
   font-size: 15px;
   padding: 11px 12px;
   color: var(--ink);

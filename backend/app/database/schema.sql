@@ -60,6 +60,9 @@ CREATE TABLE IF NOT EXISTS staff_users (
  role text NOT NULL CHECK(role IN ('admin','editor')), active boolean NOT NULL DEFAULT true,
  last_login timestamptz, created timestamptz DEFAULT now()
 );
+ALTER TABLE staff_users ADD COLUMN IF NOT EXISTS change_required boolean NOT NULL DEFAULT false;
+ALTER TABLE staff_users ADD COLUMN IF NOT EXISTS reset_digest text;
+ALTER TABLE staff_users ADD COLUMN IF NOT EXISTS reset_until timestamptz;
 CREATE TABLE IF NOT EXISTS staff_sessions (
  id uuid PRIMARY KEY, user_id bigint REFERENCES staff_users ON DELETE CASCADE,
  expires timestamptz NOT NULL

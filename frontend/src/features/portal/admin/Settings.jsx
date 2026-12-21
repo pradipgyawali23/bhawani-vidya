@@ -43,7 +43,7 @@ export function Accounts({ rows, user, busy, action }) {
           }
         }}
       >
-        <h2>{selected.id ? "Edit account" : "Add staff account"}</h2>
+        <h2>{selected.id ? "Edit account" : "Add school account"}</h2>
         <label>
           Name
           <input
@@ -55,7 +55,7 @@ export function Accounts({ rows, user, busy, action }) {
           />
         </label>
         <label>
-          Staff email
+          Account email
           <input
             required
             type="email"
@@ -86,7 +86,7 @@ export function Accounts({ rows, user, busy, action }) {
           />
         </label>
         <p>
-          Use at least 10 characters. Changing a password signs the account out.
+          Use at least 10 characters. New and reset passwords must be changed on first sign-in.
         </p>
         <label>
           <input

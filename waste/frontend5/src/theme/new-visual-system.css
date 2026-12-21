@@ -1,0 +1,153 @@
+/* NEW VISUAL SYSTEM — Bhawani Vidyapeeth / editorial-modern campus */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --nv-ink:#171923;--nv-muted:#666b78;--nv-paper:#f5f4f0;--nv-white:#fff;
+ --nv-violet:#6956e8;--nv-lime:#d9f36a;--nv-line:#e4e2dc;
+ --nv-dark:#191b29;--nv-radius:5px;--nv-shadow:0 22px 65px rgba(25,27,41,.09);
+ font-family:'DM Sans',sans-serif;background:var(--nv-paper);color:var(--nv-ink);
+}
+html{scroll-behavior:smooth;background:var(--nv-paper)}
+body{margin:0;background:var(--nv-paper);color:var(--nv-ink);font-family:'DM Sans',sans-serif}
+#root{overflow:clip}
+#root a{transition:color .2s,background .2s,transform .2s}
+#root>header{position:sticky;z-index:50;top:0;background:rgba(245,244,240,.94);color:var(--nv-ink);border:0;border-bottom:1px solid var(--nv-line);box-shadow:none;backdrop-filter:blur(18px)}
+#root>header .top{background:var(--nv-dark);color:#f7f6f2;font-size:11px;letter-spacing:.02em}
+#root>header .top .row{min-height:35px;gap:18px}
+#root>header .top a{color:#e8e7ed}
+#root>header .top .preview-note{color:var(--nv-lime)}
+#root>header .head{min-height:91px;padding-block:10px;gap:30px}
+#root .brand{color:var(--nv-ink);font:800 18px/1.12 'Manrope',sans-serif;letter-spacing:-.7px;gap:12px}
+#root .brand small{display:block;color:#858794;font:700 9px/1.7 'DM Sans',sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+#root .mark{width:53px;height:53px;border-radius:4px;background:var(--nv-lime);border:0;box-shadow:none;display:grid;place-items:center}
+#root .mark img{height:66px;max-width:100%;object-fit:contain}
+#root #navigation{gap:clamp(12px,1.4vw,24px);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;color:#505361}
+#root #navigation>a:not(.btn){padding:13px 0;position:relative}
+#root #navigation>a:not(.btn):after{content:"";position:absolute;bottom:5px;left:0;width:0;height:2px;background:var(--nv-violet);transition:width .2s}
+#root #navigation>a:not(.btn):hover:after,#root #navigation>a.active:after{width:100%}
+#root #navigation>a.active{color:var(--nv-violet)}
+#root .btn,#root #navigation .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:3px;background:var(--nv-violet);color:white;padding:14px 21px;min-height:46px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;box-shadow:none}
+#root .btn:hover,#root #navigation .btn:hover{background:#5140c9;transform:translateY(-2px);opacity:1;box-shadow:none}
+#root .burger{background:var(--nv-lime);color:var(--nv-ink);border-radius:3px}
+#root .navbar-tools{gap:5px}
+#root .navbar-tools button{background:transparent;color:var(--nv-ink);border:1px solid var(--nv-line);border-radius:3px;min-height:37px}
+#root .navbar-tools button:hover{background:var(--nv-lime)}
+#root .top .login-link{border-radius:3px;padding:5px 12px}
+#root .hero{position:relative;min-height:640px;background:var(--nv-dark);display:flex;align-items:center;isolation:isolate;overflow:hidden}
+#root .hero:before{content:"";position:absolute;z-index:-1;left:0;top:0;width:43%;height:100%;background:var(--nv-violet);clip-path:polygon(0 0,100% 0,77% 100%,0 100%);opacity:.96}
+#root .hero .photo{inset:0 0 0 35%;height:auto;background:linear-gradient(90deg,var(--nv-dark) 0%,rgba(25,27,41,.18) 30%,rgba(25,27,41,.08) 100%)}
+#root .hero .photo:after{background:linear-gradient(90deg,var(--nv-dark) 0%,rgba(25,27,41,.22) 25%,rgba(25,27,41,.04) 80%),linear-gradient(0deg,rgba(12,13,20,.4),transparent 55%)}
+#root .hero .photo img{filter:saturate(.72) contrast(1.08)}
+#root .hero .intro{padding:110px 0;position:relative;z-index:2}
+#root .hero .eyebrow{color:var(--nv-lime);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+#root .hero h1{max-width:680px;color:#fff;font:800 clamp(52px,7vw,100px)/.96 'Manrope',sans-serif;letter-spacing:-.075em;margin:25px 0 22px;text-wrap:balance}
+#root .hero h1 em{color:var(--nv-lime);font-style:normal}
+#root .hero .intro p{max-width:410px;color:#e2e2e9;font-size:16px;line-height:1.8}
+#root .hero .actions{display:flex;align-items:center;gap:25px;margin-top:34px}
+#root .hero .actions .gold{background:var(--nv-lime);color:var(--nv-ink);border-radius:3px;padding:15px 24px;box-shadow:none}
+#root .hero .actions>a:not(.btn){color:white;text-decoration:underline;text-decoration-color:var(--nv-lime);text-underline-offset:6px;font-weight:700}
+#root .hero .slidebar{background:var(--nv-dark);border:1px solid #ffffff45;border-radius:3px}
+#root .hero .slidebar button{background:transparent;border:0;color:white}
+#root .updates{padding-top:36px;padding-bottom:88px}
+#root .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 66px;border:1px solid var(--nv-line);background:white}
+#root .quick a{display:flex;align-items:center;justify-content:space-between;min-height:78px;padding:17px 23px;border-right:1px solid var(--nv-line);border-radius:0;background:white;color:var(--nv-ink);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;box-shadow:none}
+#root .quick a:last-child{border:0}
+#root .quick a:after{content:"↗";font-size:18px;color:var(--nv-violet)}
+#root .quick a:hover{background:var(--nv-lime);transform:none}
+#root .boards{gap:22px}
+#root .boards>section,#root .welcome,#root .letter,#root .about-values>section{background:var(--nv-white);border:1px solid var(--nv-line);border-radius:4px;padding:clamp(24px,3vw,38px);box-shadow:none}
+#root .boards h2,#root .updates h2,#root .block h2,#root .letter h2{color:var(--nv-ink);font:800 clamp(25px,3vw,37px)/1.1 'Manrope',sans-serif;letter-spacing:-.055em}
+#root .boards>section>h2:after,#root .updates .section-top h2:after{content:"";display:block;width:42px;height:4px;background:var(--nv-lime);margin-top:15px}
+#root .boards>section>a,#root .welcome>a,#root .block a:not(.btn){color:var(--nv-violet);font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}
+#root .boards article,#root .block article{background:#fbfaf7;border:1px solid var(--nv-line);border-radius:3px;padding:22px;margin:14px 0;box-shadow:none}
+#root .boards article h2,#root .block article h2{font-size:22px}
+#root .welcome{margin:42px 0;background:var(--nv-lime);border:0;position:relative;overflow:hidden}
+#root .welcome:after{content:"BV";position:absolute;right:2%;bottom:-50px;font:800 190px/.8 'Manrope',sans-serif;color:#1719230c;letter-spacing:-.1em;pointer-events:none}
+#root .welcome h2{max-width:650px;font-size:clamp(30px,4vw,52px)}
+#root .welcome p{max-width:700px;color:#383b35;line-height:1.8}
+#root .facilities{margin:42px 0;padding:28px 30px;border-radius:3px;background:var(--nv-dark);color:white;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#root .facilities strong{color:var(--nv-lime);margin-right:12px;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+#root .facilities span{border:1px solid #ffffff38;border-radius:2px;padding:8px 13px;color:#f1f0f5;font-size:12px}
+#root .block{padding-top:75px;padding-bottom:90px}
+#root .block>h1{color:var(--nv-ink);font:800 clamp(42px,6vw,72px)/1 'Manrope',sans-serif;letter-spacing:-.07em;margin:0 0 45px}
+#root .block>h1:after{content:"";display:block;width:70px;height:5px;background:var(--nv-violet);margin-top:22px}
+#root .block p{color:var(--nv-muted);line-height:1.85}
+#root .block h3{color:var(--nv-ink)}
+#root .block article>small{color:#898b94}
+#root .block form,#root .cols>form,#root .community-grid form{background:white;border:1px solid var(--nv-line);border-radius:4px;box-shadow:none}
+#root input,#root textarea,#root select{border:1px solid #dcdbe1;border-radius:3px;background:white;color:var(--nv-ink);padding:14px 15px}
+#root input:focus,#root textarea:focus,#root select:focus{outline:3px solid #6956e826;border-color:var(--nv-violet)}
+#root button{border-radius:3px}
+#root .cols{gap:4%}
+#root .map-panel{border-radius:3px;background:#efeee9;padding:15px}
+#root footer{background:var(--nv-dark);color:#f7f6f2;padding:75px 0 30px;border-top:7px solid var(--nv-lime)}
+#root footer .foot-grid{display:grid;grid-template-columns:1.55fr repeat(3,1fr);gap:45px;padding-bottom:48px}
+#root footer .brand{color:white}
+#root footer .brand small{color:#aeb0bd}
+#root footer .mark{background:var(--nv-lime)}
+#root footer .foot-grid>div:not(:first-child){display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+#root footer .foot-grid strong{color:var(--nv-lime);font:800 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+#root footer .foot-grid a{color:#d8d8e1;font-size:13px}
+#root footer .foot-grid a:hover{color:var(--nv-lime)}
+#root footer .office p,#root footer .office a{color:#d0d0db}
+#root footer .social-widget{border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26;padding:24px 0;margin-bottom:24px}
+#root footer .social-widget strong{color:var(--nv-lime)}
+#root footer>.wrap>small{color:#aeb0bd;display:block;padding-top:8px}
+#root footer>.wrap>small a{color:var(--nv-lime)}
+#root .about-lead{background:var(--nv-lime);border-radius:0;padding:75px max(5.5%,calc((100% - 1280px)/2));display:grid;grid-template-columns:1fr .9fr;gap:6%;align-items:center}
+#root .about-lead h1{color:var(--nv-ink);font:800 clamp(44px,6vw,74px)/.98 'Manrope',sans-serif;letter-spacing:-.07em}
+#root .about-campus{position:relative}
+#root .about-campus img{border-radius:3px;box-shadow:18px 18px 0 var(--nv-violet)}
+#root .about-campus span{border-radius:2px;background:var(--nv-dark);padding:11px 17px}
+#root .community-menu{background:var(--nv-dark);border-radius:3px;padding:10px}
+#root .community-menu a{border-radius:2px;padding:11px 16px;color:white}
+#root .community-menu a[aria-current]{background:var(--nv-lime);color:var(--nv-ink)}
+#root .strip{background:#eeecff;border-color:#d8d3ff}
+#root .strip .row{color:var(--nv-ink)}
+#root .stats{border-color:var(--nv-line)}
+#root .stats>div{color:var(--nv-muted)}
+#root .stats svg,#root .cards svg{color:var(--nv-violet)}
+#root .stats b,#root b{color:var(--nv-ink)}
+#root .block article img{border-radius:3px}
+#root :focus-visible{outline:3px solid var(--nv-violet);outline-offset:3px}
+#root .about-staff,#root .about-committee{border-radius:3px}
+@media(max-width:1120px){
+ #root>header .head{min-height:76px}
+ #root nav.open{background:white;border:1px solid var(--nv-line);box-shadow:0 18px 38px #191b291c;border-radius:0 0 4px 4px}
+ #root #navigation.open a{color:var(--nv-ink)}
+ #root #navigation.open a.active{background:#eeecff;color:var(--nv-violet)}
+ #root #navigation.open .btn{color:white}
+}
+@media(max-width:760px){
+ #root>header .top .row{padding-block:7px}
+ #root>header .head{min-height:72px;padding-block:9px}
+ #root .brand{font-size:14px;gap:9px}
+ #root .brand small{font-size:8px;letter-spacing:1.6px}
+ #root .mark{width:43px;height:43px}
+ #root .mark img{height:55px}
+ #root .hero{min-height:0;display:flex;flex-direction:column;align-items:stretch}
+ #root .hero:before{width:100%;height:55%;clip-path:none}
+ #root .hero .intro{padding:45px 0 30px}
+ #root .hero h1{font-size:clamp(43px,11vw,65px);margin:19px 0}
+ #root .hero .photo{position:relative;inset:auto;height:min(68vw,340px);width:100%;order:2;background:linear-gradient(180deg,var(--nv-dark),transparent 30%)}
+ #root .hero .photo:after{background:linear-gradient(180deg,var(--nv-dark),transparent 32%,rgba(25,27,41,.1))}
+ #root .hero .intro p{font-size:14px}
+ #root .hero .actions{flex-wrap:wrap;gap:15px}
+ #root .updates{padding-top:20px;padding-bottom:48px}
+ #root .quick{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:34px}
+ #root .quick a{min-height:59px;padding:12px;font-size:11px;border-bottom:1px solid var(--nv-line)}
+ #root .quick a:nth-child(2){border-right:0}
+ #root .boards{gap:14px}
+ #root .boards>section,#root .welcome,#root .letter{padding:22px;border-radius:3px}
+ #root .facilities{gap:9px;padding:20px}
+ #root .facilities strong{flex-basis:100%}
+ #root .block{padding-block:42px}
+ #root footer{padding-top:45px}
+ #root footer .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
+ #root footer .foot-grid>div:first-child{grid-column:1/-1}
+ #root footer .foot-grid>div:not(:first-child){gap:10px}
+ #root .about-lead{padding:42px 5.5%;grid-template-columns:1fr;gap:30px}
+ #root .about-campus img{box-shadow:10px 10px 0 var(--nv-violet)}
+}
+@media(prefers-reduced-motion:reduce){
+ #root *,#root *:before,#root *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
+}

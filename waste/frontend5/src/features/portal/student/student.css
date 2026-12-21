@@ -1,0 +1,418 @@
+#root:has(.pupil) > :is(header, footer),
+.staff-portal:has(.pupil) > :is(.eyebrow, h1) {
+  display: none;
+}
+main.staff-portal:has(.pupil) {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+}
+.pupil {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+  background: #f3f6fc;
+  color: #10284d;
+  font:
+    15px/1.5 "Segoe UI",
+    sans-serif;
+}
+.pupil-large {
+  font-size: 18px;
+}
+.pupil button,
+.block .pupil a {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.pupil-top,
+.pupil-nav {
+  background: #102857;
+  color: white;
+}
+.pupil-top {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  padding: 13px 24px;
+  gap: 10px;
+  border-bottom: 1px solid #ffffff21;
+}
+.block .pupil-top a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  font: bold 1.25em Georgia;
+}
+.pupil-top small {
+  display: block;
+  font:
+    normal 13px "Segoe UI",
+    sans-serif;
+  margin-top: 4px;
+  color: #dbe6ff;
+}
+.block .pupil-top img {
+  width: 46px;
+  height: 48px;
+  background: white;
+  padding: 3px;
+  object-fit: contain;
+}
+.pupil-top button {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff12;
+  flex: none;
+}
+.pupil-nav {
+  padding: 18px 12px;
+  background: linear-gradient(#132f66, #101e51);
+}
+.pupil-nav button,
+.block .pupil-nav a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 43px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  margin-bottom: 3px;
+  font-weight: 500;
+  font-size: 0.94em;
+}
+.pupil-nav svg {
+  width: 18px;
+  height: 18px;
+}
+.pupil-nav button:last-child {
+  margin-top: 14px;
+  border-top: 1px solid #ffffff35;
+}
+.pupil-nav button[aria-current],
+.pupil-nav button:hover,
+.block .pupil-nav a:hover,
+.pupil-top button:hover {
+  background: #3459c4;
+}
+.pupil-content {
+  width: 100%;
+  max-width: 1240px;
+  margin: auto;
+  margin-top: 0;
+  padding: clamp(18px, 3vw, 40px);
+  min-width: 0;
+}
+.pupil h1,
+.pupil h3 {
+  font:
+    700 1.85em/1.25 "Segoe UI",
+    sans-serif;
+  margin: 0 0 8px;
+  color: #102857;
+}
+.pupil h3 {
+  font-size: 1.12em;
+  margin-bottom: 16px;
+}
+.pupil-session {
+  color: #516179;
+  line-height: 1.9;
+}
+.pupil-session span {
+  display: inline-block;
+  font-size: 0.83em;
+  margin-left: 6px;
+  color: #634500;
+  background: #ffedbb;
+  border-radius: 6px;
+  padding: 1px 8px;
+}
+.pupil-metrics,
+.pupil-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+.pupil-box,
+.pupil-metrics button {
+  border: 1px solid #dce3f0;
+  box-shadow: 0 4px 14px #11254d08;
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+}
+.pupil-metrics button {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 7px;
+  color: #485873;
+  text-align: left;
+}
+.pupil-metrics button:hover {
+  border-color: var(--tone);
+}
+.pupil-metrics :is(svg, strong) {
+  color: var(--tone);
+}
+.pupil-metrics strong {
+  font-size: 1.5em;
+  line-height: 1.15;
+}
+.pupil-content > .pupil-box {
+  margin-top: 20px;
+}
+.pupil-bottom {
+  grid-template-columns: 1fr 1fr;
+}
+.pupil-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  border-bottom: 1px solid #e7ecf5;
+}
+.pupil-row span {
+  color: #526889;
+}
+.pupil-row strong {
+  text-align: right;
+  font-weight: 600;
+}
+.block .pupil-box a,
+.pupil .pupil-back {
+  color: #254ac5;
+  text-decoration: underline;
+}
+.pupil .pupil-back {
+  margin-bottom: 16px;
+}
+.pupil-chart {
+  display: flex;
+  justify-content: space-around;
+  height: clamp(158px, 19vw, 230px);
+  margin: 38px 0 32px;
+  background: repeating-linear-gradient(
+    to top,
+    #e5ebf5 0 1px,
+    transparent 1px 25%
+  );
+}
+.pupil-chart div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  width: 20%;
+  font-weight: 600;
+}
+.pupil-chart i {
+  flex: none;
+  width: 52%;
+  max-width: 95px;
+  background: linear-gradient(#405ad2, #1d409b);
+  border-radius: 7px 7px 0 0;
+}
+.pupil-chart strong {
+  color: #23449d;
+  margin-bottom: 5px;
+}
+.pupil-chart span {
+  position: absolute;
+  top: calc(100% + 7px);
+  color: #586b89;
+  font-size: 0.88em;
+}
+.pupil .pupil-menu {
+  display: none;
+}
+@media (max-width: 1050px) {
+  .pupil-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pupil-bottom {
+    grid-template-columns: 1fr;
+  }
+  .pupil {
+    grid-template-columns: 202px minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .pupil {
+    display: block;
+  }
+  .pupil-top {
+    padding: 10px;
+    gap: 3px;
+  }
+  .pupil .pupil-menu {
+    display: flex;
+  }
+  .pupil-nav {
+    display: none;
+  }
+  .pupil-nav.expanded {
+    display: block;
+  }
+  .block .pupil-top a {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .block .pupil-top img {
+    width: 32px;
+    height: 36px;
+  }
+  .pupil-top small {
+    font-size: 10px;
+  }
+  .pupil-content {
+    padding: 16px 12px;
+  }
+  .pupil h1 {
+    font-size: 1.45em;
+  }
+  .pupil-metrics,
+  .pupil-bottom {
+    gap: 10px;
+  }
+  .pupil-box,
+  .pupil-metrics button {
+    padding: 14px;
+  }
+  .pupil-chart {
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+  .pupil-chart span {
+    font-size: 1em;
+  }
+  .pupil-metrics strong {
+    font-size: 1.23em;
+  }
+  .pupil-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pupil .student-thread button {
+  background: #2644a7;
+  color: white;
+  padding: 11px 19px;
+  border-radius: 9px;
+}
+.pupil .student-thread article {
+  padding: 14px;
+}
+.pupil .student-thread article p {
+  white-space: pre-wrap;
+}
+.student-edit fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+}
+.record-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: center;
+  gap: 12px;
+}
+.student-edit section {
+  padding: 16px 0;
+  border-top: 1px solid #dde5ef;
+}
+.student-edit button {
+  margin: 8px 0;
+}
+.pupil-box:has(.pupil-chart) {
+  overflow-x: auto;
+}
+.pupil-chart div {
+  min-width: 64px;
+}
+.pupil-chart span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.family-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #2446aa;
+  margin: 14px 0;
+  font-size: 1.12em;
+}
+.family-child select {
+  margin: 4px 0;
+  max-width: 100%;
+}
+.family-empty {
+  max-width: 620px;
+  margin: auto;
+}
+.family-editor button {
+  margin: 10px 0;
+}
+.pupil-top .portal-exit { display:flex; align-items:center; gap:7px; width:auto; padding:0 12px; border-radius:8px; }
+@media(max-width:740px){
+  .pupil-top .portal-exit span { display:none; }
+  .pupil-top .portal-exit { width:40px; padding:0; }
+  .pupil-top a { min-width:0; }
+}
+@media(max-width:420px){ .pupil-top button[aria-label="My profile"] { display:none; } }
+
+/* Let the document scroll the dashboard and accept overflow from the menu. */
+.pupil {
+  --portal-header: 75px;
+}
+.pupil .pupil-top {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  min-height: var(--portal-header);
+}
+.pupil .pupil-nav {
+  position: sticky;
+  top: var(--portal-header);
+  z-index: 10;
+  align-self: start;
+  height: calc(100dvh - var(--portal-header));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: auto;
+  scrollbar-width: none;
+  scroll-padding-block: 12px;
+}
+.pupil .pupil-content :focus {
+  scroll-margin-top: calc(var(--portal-header) + 12px);
+}
+@media (max-width: 740px) {
+  .pupil { --portal-header: 68px; }
+  .pupil .pupil-nav.expanded {
+    position: fixed;
+    inset-inline: 0;
+    height: auto;
+    max-height: calc(100dvh - var(--portal-header));
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    box-shadow: 0 12px 20px #10285733;
+  }
+}
+
+.pupil .pupil-nav::-webkit-scrollbar {
+  display: none;
+}

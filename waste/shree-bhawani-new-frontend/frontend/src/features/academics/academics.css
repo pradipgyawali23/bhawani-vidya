@@ -1,0 +1,274 @@
+#root #navigation #academic-links a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--school-ink, #124d89);
+  background: var(--school-surface, white);
+}
+#root #navigation #academic-links a:is(:hover, :focus-visible, [aria-current]) {
+  box-shadow: inset 4px 0 var(--gold);
+  background: var(--school-page, #eef5fc);
+}
+#academic-links {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.academic-page {
+  padding-top: 0;
+}
+.academic-page > section {
+  scroll-margin-top: 14px;
+}
+.academic-page {
+  --study-tint: color-mix(
+    in srgb,
+    var(--blue) 7%,
+    var(--school-surface, white)
+  );
+  --study-border: color-mix(
+    in srgb,
+    var(--blue) 18%,
+    var(--school-surface, white)
+  );
+}
+.academic-page section[id] > h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(26px, 2.6vw, 38px);
+  margin: 32px 0 18px;
+}
+.academic-page section[id] > h2:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--study-border);
+}
+.level-guide,
+.study-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 2vw, 28px);
+}
+.level-guide {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+.level-guide figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  margin: 0;
+  min-height: 300px;
+}
+#root .level-guide figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 65%;
+}
+.level-guide figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 56px 22px 17px;
+  background: linear-gradient(transparent, #061932eb);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+.study-levels {
+  align-self: center;
+  border-block: 1px solid var(--study-border);
+}
+.study-levels > div + div {
+  border-top: 1px solid var(--study-border);
+}
+.study-levels h3 {
+  margin: 0;
+}
+#root .study-levels button {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 12px;
+  justify-items: start;
+  width: 100%;
+  padding: 17px 12px;
+  background: transparent;
+  color: var(--school-ink, #10284d);
+  border-radius: 0;
+  font:
+    600 17px/1.35 "Segoe UI",
+    sans-serif;
+  text-align: left;
+  white-space: normal;
+}
+.study-levels button small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.study-levels button svg {
+  color: var(--blue);
+}
+#root .study-levels button:is(:hover, [aria-expanded="true"]) {
+  background: var(--study-tint);
+}
+.study-levels [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.study-levels [id] {
+  background: var(--study-tint);
+  padding: 0 22px 18px 45px;
+}
+.study-levels p,
+.study-options p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.study-levels a,
+.study-options a,
+.study-meta,
+.academic-tools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.study-levels a,
+.study-options a {
+  font-size: 14px;
+}
+.study-levels a:hover,
+.study-options a:hover {
+  text-decoration: underline;
+}
+.study-options > div {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(20px, 2vw, 32px);
+  border: 1px solid var(--study-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    125deg,
+    var(--study-tint),
+    var(--school-surface, white)
+  );
+}
+.study-options .study-art {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: 12px;
+  top: 6px;
+  color: var(--blue);
+  opacity: 0.09;
+  z-index: -1;
+  transform: rotate(-9deg);
+}
+.study-meta {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.study-meta svg {
+  background: var(--gold);
+  color: #10284d;
+  padding: 7px;
+  box-sizing: content-box;
+  border-radius: 10px;
+}
+.study-options h3 {
+  font-size: clamp(24px, 2vw, 32px);
+  margin: 12px 0 8px;
+}
+nav.academic-tools {
+  display: flex;
+  position: static;
+  width: 100%;
+  margin: 28px 0 0;
+  gap: 0;
+  background: var(--school-secondary, #124d89);
+  border-radius: 14px;
+  overflow: hidden;
+}
+#root .academic-tools a {
+  flex: 1;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 8px;
+  color: var(--on-secondary, white);
+  font-size: 15px;
+}
+.academic-tools a + a {
+  border-left: 1px solid #ffffff42;
+}
+.academic-tools a:hover {
+  background: #ffffff18;
+}
+.academic-tools svg:first-child {
+  color: var(--gold);
+}
+@media (max-width: 900px) {
+  .level-guide {
+    grid-template-columns: 1fr;
+  }
+  .level-guide figure {
+    min-height: clamp(180px, 42vw, 270px);
+  }
+}
+@media (max-width: 700px) {
+  .study-options {
+    grid-template-columns: 1fr;
+  }
+  .academic-page section[id] > h2 {
+    margin: 24px 0 14px;
+  }
+  #root .study-levels button {
+    font-size: 15px;
+    gap: 8px;
+    padding: 14px 8px;
+  }
+  .study-levels button small {
+    font-size: 12px;
+    max-width: 86px;
+  }
+  .study-levels [id] {
+    padding: 0 12px 14px 37px;
+  }
+  nav.academic-tools {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #root .academic-tools a {
+    justify-content: flex-start;
+    padding: 13px 16px;
+  }
+  .academic-tools a + a {
+    border-left: 0;
+    border-top: 1px solid #ffffff42;
+  }
+  .academic-tools svg:last-child {
+    margin-left: auto;
+  }
+}
+
+.hero .intro .academic-copy h1 {
+  font-size: clamp(36px, 4.55vw, 70px);
+  line-height: 1.08;
+  margin-block: 16px;
+}
+.hero .intro .academic-copy p {
+  max-width: min(46%, 480px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.hero .academic-copy .eyebrow { letter-spacing: .1em; }
+@media (max-width: 760px) {
+  .hero .intro .academic-copy p { max-width: 100%; font-size: 15px; }
+  .hero .academic-copy .eyebrow { letter-spacing: .05em; }
+}

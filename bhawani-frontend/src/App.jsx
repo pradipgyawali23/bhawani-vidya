@@ -1,0 +1,8 @@
+import {useEffect,useState} from 'react';
+import {Header,Footer} from './components/Layout.jsx';
+import {Home,About,Academics,Updates,Gallery,Admissions,Contact} from './pages/PublicPages.jsx';
+import Portal from './pages/Portal.jsx';
+import {read,write} from './services/storage.js';
+const routes={home:Home,about:About,academics:Academics,updates:Updates,gallery:Gallery,admissions:Admissions,contact:Contact,portal:Portal};
+function getLocation(){return (location.hash.slice(1)||'home').split('/')}
+export default function App(){const [path,setPath]=useState(getLocation);const [theme,setTheme]=useState(()=>read('theme','light'));const [lang,setLang]=useState(()=>read('language','en'));const route=routes[path[0]]?path[0]:'home';const Page=routes[route];useEffect(()=>{const fn=()=>{setPath(getLocation());window.scrollTo({top:0,behavior:'instant'})};window.addEventListener('hashchange',fn);return()=>window.removeEventListener('hashchange',fn)},[]);useEffect(()=>{document.documentElement.dataset.theme=theme;write('theme',theme)},[theme]);useEffect(()=>{document.documentElement.lang=lang;write('language',lang)},[lang]);useEffect(()=>{document.title=(route==='home'?'':' '+route[0].toUpperCase()+route.slice(1)+' | ')+'Shree Bhawani Vidyapeeth Secondary School'},[route]);return <><a className="skip" href="#main-content" onClick={e=>{e.preventDefault();document.querySelector('main')?.focus()}}>Skip to content</a><Header route={route} theme={theme} setTheme={setTheme} lang={lang} setLang={setLang}/><main id="main-content" tabIndex={-1}><Page key={route} lang={lang} subroute={path[1]}/></main><Footer/></>}

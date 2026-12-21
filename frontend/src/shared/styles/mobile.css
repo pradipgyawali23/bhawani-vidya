@@ -7,7 +7,7 @@
     max-height: calc(100dvh - 155px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-radius: 0 0 14px 14px;
+    border-radius: 0 0 var(--ui-radius) var(--ui-radius);
     box-shadow: 0 16px 32px #09274338;
     z-index: 12;
   }
@@ -21,7 +21,7 @@
     min-height: 44px;
     padding: 6px;
     font-size: 14px;
-    border-radius: 7px;
+    border-radius: var(--ui-radius);
   }
   #navigation.open a.active {
     background: #edf5ff;
@@ -127,7 +127,7 @@ header .top .row .login-link {
   gap: 6px;
   color: white;
   border: 1px solid #ffffffaa;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   padding: 5px 10px;
   font-size: 14px;
   font-weight: 600;

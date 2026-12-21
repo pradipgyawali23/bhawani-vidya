@@ -7,13 +7,13 @@
 .family .pupil-metrics strong { font-variant-numeric:tabular-nums; }
 .child-picker, .family-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
 .child-picker {
-  background:white; border:1px solid #dce3f0; border-radius:14px; padding:18px 22px;
+  background:white; border:1px solid #dce3f0; border-radius:var(--ui-radius); padding:18px 22px;
   align-items:center; color:#526889;
 }
 .child-picker label { font-weight:500; font-size:.92em; min-width:0; }
 .child-picker select {
   display:block; margin:6px 0 0; width:100%; min-width:0; padding:10px 12px;
-  font:inherit; color:#102857; border:1px solid #ccd7eb; border-radius:8px; background:#fafcff;
+  font:inherit; color:#102857; border:1px solid #ccd7eb; border-radius:var(--ui-radius); background:#fafcff;
 }
 .child-picker > div { display:flex; align-items:center; gap:12px; padding-left:20px; }
 .child-picker svg { color:#255aba; background:#e9f1ff; border-radius:50%; padding:10px; flex:none; }

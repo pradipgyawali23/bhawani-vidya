@@ -57,12 +57,12 @@
   gap: 8px;
   color: #8b4908 !important;
   background: #fff4df;
-  border-radius: 7px;
+  border-radius: var(--ui-radius);
   padding: 8px 15px;
 }
 .toolbox {
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   background: #f2f6fb;
   margin-bottom: 16px;
 }
@@ -118,7 +118,7 @@
   border-color: var(--navy);
 }
 .archive .filters button {
-  border-radius: 24px;
+  border-radius: var(--ui-radius);
 }
 .story,
 .album {
@@ -153,7 +153,7 @@
   padding: 4px 9px;
   background: #e8f2fc;
   color: #114b80;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   vertical-align: middle;
 }
 .pinned {
@@ -199,7 +199,7 @@
   font-size: 14px;
 }
 .file-row {
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   margin: 12px 0 0;
   background: #f3f6fa;
   padding: 12px 14px;
@@ -300,7 +300,7 @@
   bottom: 14px;
   right: 14px;
   background: #062444da;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   color: white;
   font-size: 14px;
   padding: 5px 11px;
@@ -347,7 +347,7 @@
   border: none;
   background: white;
   color: var(--navy);
-  border-radius: 14px;
+  border-radius: var(--ui-radius);
   overscroll-behavior: contain;
 }
 .viewer::backdrop {
@@ -424,14 +424,14 @@ body:has(dialog[open]) {
 .teaser {
   border: 1px solid var(--line);
   padding: 14px;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
   flex-wrap: nowrap;
 }
 .teaser img {
   width: 32%;
   aspect-ratio: 1.25;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: var(--ui-radius);
 }
 .teaser h3 {
   margin: 10px 0;
@@ -443,7 +443,7 @@ body:has(dialog[open]) {
 .file-editor {
   padding: 14px;
   background: #eff5fb;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   margin: 12px 0;
 }
 .file-editor > label {
@@ -479,7 +479,7 @@ body:has(dialog[open]) {
   padding: 8px 14px;
   background: #fff4d9;
   color: #694006;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
 }
 @media (max-width: 1080px) {
   .album-grid {
@@ -591,7 +591,7 @@ body:has(dialog[open]) {
   gap: 10px;
   background: #f1f6fb;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .foot-grid {
   display: grid;
@@ -689,7 +689,7 @@ main.block > h1, main.archive h1 {
 .news-preview-label {
   display: inline-block;
   border: 1px solid currentColor;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   padding: 2px 8px;
   font-weight: 650;
 }

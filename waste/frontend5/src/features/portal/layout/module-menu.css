@@ -1,0 +1,43 @@
+.pupil .pupil-nav {
+  overflow: hidden;
+}
+@media (min-width: 741px) {
+  .pupil .pupil-nav { display: flex; flex-direction: column; }
+}
+@media (max-width: 740px) {
+  #root .pupil .pupil-nav.expanded {
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    right: auto;
+    width: min(280px, 84vw);
+    height: calc(100dvh - var(--portal-header));
+    box-shadow: 6px 8px 22px #10285733;
+  }
+}
+.pupil .module-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.pupil .module-list > button:last-child { margin-top: 0; border-top: none; }
+.pupil .pupil-nav > button:last-child { flex: none; margin-top: 8px; }
+.pupil .module-list::-webkit-scrollbar { display: none; }
+@media (min-width: 961px) {
+  .workspace .rail { overflow: hidden; }
+  .workspace .rail-links {
+    flex: 1;
+    min-height: 0;
+    align-content: start;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .workspace .rail > :not(.rail-links) { flex-shrink: 0; }
+}
+@media (max-width: 960px) {
+  #root .workspace .rail-links > button {
+    width: max-content;
+    grid-template-columns: 18px auto;
+  }
+}

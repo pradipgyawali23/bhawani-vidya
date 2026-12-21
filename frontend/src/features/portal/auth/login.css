@@ -11,14 +11,14 @@ main.staff-portal:has(.signin-card) {
   padding: clamp(8px, 2dvh, 24px) 4%;
   background:
     linear-gradient(#092847ab, #061d35dc),
-    url("/assembly.png") center/cover;
+    url("/school-life/15.webp") center/cover;
 }
 .signin-card {
   display: grid;
   grid-template-columns: 1.08fr 1fr;
   width: min(1040px, 100%);
   background: white;
-  border-radius: 24px;
+  border-radius: var(--ui-radius);
   overflow: hidden;
   box-shadow: 0 24px 70px #00173055;
   color: #102b49;
@@ -29,7 +29,7 @@ main.staff-portal:has(.signin-card) {
 .school-panel {
   background:
     linear-gradient(180deg, #ffc33b 0%, #ffc33b 45%, #ffc33b00 77%),
-    url("/assembly.png") center bottom/100% auto no-repeat,
+    url("/school-life/19.webp") center bottom/100% auto no-repeat,
     #ffc33b;
   padding: clamp(24px, 3.3vw, 50px);
 }
@@ -44,22 +44,29 @@ main.staff-portal:has(.signin-card) {
 }
 .school-identity {
   margin: clamp(16px, 5dvh, 42px) 0 24px;
-  display: flex;
+  display: grid;
+  grid-template-columns: clamp(80px, 9vw, 106px) minmax(0, 1fr);
   align-items: center;
-  gap: 18px;
+  column-gap: 16px;
 }
-.block .school-identity img {
-  width: 78px;
-  height: 82px;
+.school-identity > :is(small,h2,span) {
+  grid-column: 2;
+}
+#root .signin-card .school-identity img {
+  grid-area: 2 / 1;
+  width: 100%;
+  height: 0;
+  min-height: 100%;
   object-fit: contain;
-  padding: 8px;
-  background: white;
-  border-radius: 14px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
 }
-.school-identity h2 {
+#root .signin-card .school-identity h2 {
   font: 700 clamp(23px, 2.15vw, 31px) / 1.15 Georgia;
-  margin: 0 0 12px;
+  margin: 0;
 }
+.school-identity > span { margin-top: 10px; }
 .school-facts {
   display: flex;
   gap: 30px;
@@ -78,7 +85,7 @@ main.staff-portal:has(.signin-card) {
 .school-greeting {
   display: block;
   margin-bottom: 5px;
-  font: 600 0.62em/1.25 "Segoe UI", sans-serif;
+  font: 600 clamp(13px, 1.33vw, 19px)/1.25 "Segoe UI", sans-serif;
 }
 #root .signin-card .school-panel h2,
 #root .signin-card .school-panel .school-welcome {
@@ -129,7 +136,7 @@ main.staff-portal:has(.signin-card) {
   gap: 3px;
   padding: 4px;
   background: #eef3f8;
-  border-radius: 11px;
+  border-radius: var(--ui-radius);
   margin-bottom: 24px;
 }
 .block .role-switch a {
@@ -140,7 +147,7 @@ main.staff-portal:has(.signin-card) {
   font-weight: 600;
   font-size: 14px;
   padding: 10px 0;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .block .role-switch a[aria-current],
 .block .role-switch a:hover {
@@ -156,7 +163,7 @@ main.staff-portal:has(.signin-card) {
   gap: 10px;
   align-items: center;
   border: 1px solid #bccbdd;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
   padding-left: 14px;
   margin: 7px 0 19px;
   color: #61778c;
@@ -188,7 +195,7 @@ main.staff-portal:has(.signin-card) {
   color: #102b49;
   width: 100%;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
   padding: 15px;
   font-weight: 700;
   margin-top: 8px;
@@ -202,7 +209,7 @@ main.staff-portal:has(.signin-card) {
   .signin-card {
     grid-template-columns: 100%;
     max-width: 500px;
-    border-radius: 17px;
+    border-radius: var(--ui-radius);
   }
   .school-panel {
     background: #ffc33b;
@@ -214,19 +221,15 @@ main.staff-portal:has(.signin-card) {
   }
   .school-identity {
     margin: 16px 0 0;
-    gap: 12px;
+    grid-template-columns: 64px minmax(0, 1fr);
+    column-gap: 12px;
   }
-  .school-identity h2 {
+  #root .signin-card .school-identity h2 {
     font-size: 20px;
-    margin: 0 0 5px;
+    margin: 0;
   }
   .school-identity span {
     font-size: 12px;
-  }
-  .block .school-identity img {
-    width: 52px;
-    height: 60px;
-    padding: 4px;
   }
   .signin-card .login-box {
     padding: 24px 5%;

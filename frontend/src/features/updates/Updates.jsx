@@ -7,7 +7,7 @@ const label = nepali ? "सूचना र कार्यक्रम" : "Noti
 const pages = [
   {
     key: "Notices",
-    photo: "/assembly.png",
+    photo: "/school-life/13.webp",
     icon: Megaphone,
     name: nepali ? "सूचना" : "Notices",
     title: t("Notice board"),
@@ -18,7 +18,7 @@ const pages = [
   },
   {
     key: "Events",
-    photo: "/district-quiz.jpg",
+    photo: "/school-life/11.webp",
     icon: CalendarDays,
     name: nepali ? "कार्यक्रम" : "Events",
     title: nepali ? "विद्यालयका कार्यक्रम" : "School events",
@@ -29,7 +29,7 @@ const pages = [
   },
   {
     key: "News",
-    photo: "/school-gate.jpg",
+    photo: "/school-life/9.webp",
     icon: Newspaper,
     name: nepali ? "समाचार" : "News",
     title: nepali ? "विद्यालयका समाचार" : "School news",

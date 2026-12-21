@@ -163,7 +163,7 @@ header .top .language-box {
   flex: none;
   width: 86px;
   border: 1px solid currentColor;
-  border-radius: 5px;
+  border-radius: var(--ui-radius);
   overflow: hidden;
 }
 #root header .top .language-box button {
@@ -284,31 +284,83 @@ html[data-dark] {color-scheme:dark;--navy:var(--school-ink);--blue:#a6ceff}
 [data-dark] #root .signin-card .school-panel :is(a, h2, span, strong) { color: #10284d; }
 [data-dark] #root :is(input, textarea)::placeholder { color: #bbcae0; opacity: 1; }
 
-#root header .top .language-toggle {
+#root header .top .navbar-tools {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  flex: none;
-  min-height: 30px;
-  padding: 2px 4px;
-  color: inherit;
-  background: transparent;
-  border: 1px solid currentColor;
-  border-radius: 999px;
+  gap: 2px;
 }
-#root .language-toggle svg { width: 13px; height: 13px; }
-.language-options { display: flex; align-items: center; }
-.language-options > span {
+@media (min-width: 761px) {
+  #root header .top .wrap.row {
+    justify-content: flex-end;
+    column-gap: clamp(8px, 1vw, 16px);
+  }
+}
+#root header .top .navbar-tools > button {
   display: grid;
   place-items: center;
-  min-width: 19px;
-  height: 19px;
-  border-radius: 999px;
-  font-size: 10px;
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
 }
-.language-options > [data-active="true"] {
-  color: var(--on-primary, white);
-  background: var(--school-primary, #124d89);
+#root header .top .navbar-tools > button:hover { background: #ffffff24; }
+#root header .top .navbar-tools > button.language-toggle,
+#root header .top .school-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: auto;
+  border-radius: var(--ui-radius);
+}
+#root header .top .school-directions svg { flex-shrink: 0; }
+#root header .top .navbar-tools > button.language-toggle { padding: 0 5px; }
+#root .brand .mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: none;
+  margin: 0;
 }
 @media (max-width: 760px) {
-  #root header .top .language-toggle { grid-column: 3; grid-row: 1 / 3; }
+  #root header .top .school-directions { display: none; }
+  #root header .top .wrap.row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  #root header .top .navbar-tools { grid-column: 3; grid-row: 1 / 3; }
 }
+#root :is(h1, h2, h3, h4, h5, h6, [role="heading"], .brand, .pupil-top a) {
+  font-family: Arial, sans-serif;
+}
+
+:root { --ui-radius: 6px; }
+@media screen and (max-width: 760px) {
+  #root, #root :is(button, input, select, textarea, label, p, a, .workspace, .pupil, .signin-card) {
+    font-family: Arial, sans-serif;
+  }
+  #root main :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  #root main :is(h1, h2, h3, [role="heading"]):not(:where(
+    .hero *, .gallery-hero *, .updates-banner *, .about-lead *,
+    .campus-welcome *, .about-message *, .school-panel *, .rail *,
+    .pupil-top *, .theme-demo *, .cover *, .lightbox *
+  )) {
+    color: var(--mobile-title, #124d89);
+  }
+  [data-dark] #root { --mobile-title: #afcfff; }
+  #root main:is(.block, .staff-portal) > h1,
+  #root main .pupil-content h1,
+  #root main .desk h1 {
+    font-size: clamp(1.65rem, 7.6vw, 2.25rem);
+  }
+  #root main :is(h1, h2, h3):lang(ne) {
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+}
+:where(button, input:not([type=radio]):not([type=range]), select, textarea, dialog, [role=button]) { border-radius: var(--ui-radius); }

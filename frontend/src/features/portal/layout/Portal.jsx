@@ -7,6 +7,7 @@ import React, { useEffect, useState } from "react";
 import { api, sections, publishing } from "../../../services/api";
 import Editor from "../admin/Editor";
 import Inbox from "../admin/Inbox";
+import Office from "../academics/Office";
 import { Accounts, Settings } from "../admin/Settings";
 import "./portal.css";
 import "./workspace.css";
@@ -37,6 +38,7 @@ const icons = {
   Dashboard: LayoutDashboard,
   Content: Files,
   Inbox: Mailbox,
+  Academics: GraduationCap,
   Alumni: GraduationCap,
   Sections: Library,
   Users,
@@ -58,6 +60,7 @@ const routes = {
   Inbox: "admin/inbox",
   Alumni: "admin/inbox",
   Sections: "admin/posts",
+  Academics: "academics/office",
   Users: "admin/users",
   Settings: "settings/public",
   Theme: "settings/public",
@@ -287,6 +290,7 @@ export default function Portal({ reload, user, local, ready, setUser, signOut })
     try {
       setUser(await api("auth/login", "POST", values));
     } catch (e) {
+      if (e.status === 428) {set("");return true;}
       set(e.message);
     } finally {
       lock(false);
@@ -404,6 +408,8 @@ export default function Portal({ reload, user, local, ready, setUser, signOut })
         </>
       ) : tab === "Inbox" ? (
         <Inbox rows={data} {...{ start, busy, action }} />
+      ) : tab === "Academics" && admin ? (
+        <Office data={data} refresh={async()=>load(await api("academics/office"))}/>
       ) : tab === "Users" ? (
         <Accounts rows={data} {...{ user, busy, action }} />
       ) : tab === "Settings" ? (
@@ -435,7 +441,9 @@ export default function Portal({ reload, user, local, ready, setUser, signOut })
     <div className="workspace">
       <aside className="rail">
         <a className="rail-brand" href="#Home">
-          <img src="/logo.png" alt="" />
+          <span className="rail-emblem" aria-hidden="true">
+            <img src="/school-emblem.svg" alt="" />
+          </span>
           <span>
             Bhawani Vidyapeeth<small>Secondary School</small>
           </span>
@@ -443,7 +451,7 @@ export default function Portal({ reload, user, local, ready, setUser, signOut })
         <div className="rail-label">Staff workspace</div>
         <div className="rail-links" role="group" aria-label="Staff tools">
           <ModuleMenu staff>{Object.keys(routes)
-            .filter((s) => admin || !["Users", "Settings", "Theme"].includes(s))
+            .filter((s) => admin || !["Users", "Settings", "Theme","Academics"].includes(s))
             .map((s) => {
               const Icon = icons[s];
               return (

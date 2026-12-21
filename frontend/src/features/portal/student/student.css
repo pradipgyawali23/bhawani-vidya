@@ -87,7 +87,7 @@ main.staff-portal:has(.pupil) {
   width: 100%;
   min-height: 43px;
   padding: 9px 14px;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   margin-bottom: 3px;
   font-weight: 500;
   font-size: 0.94em;
@@ -136,7 +136,7 @@ main.staff-portal:has(.pupil) {
   margin-left: 6px;
   color: #634500;
   background: #ffedbb;
-  border-radius: 6px;
+  border-radius: var(--ui-radius);
   padding: 1px 8px;
 }
 .pupil-metrics,
@@ -151,7 +151,7 @@ main.staff-portal:has(.pupil) {
   border: 1px solid #dce3f0;
   box-shadow: 0 4px 14px #11254d08;
   background: white;
-  border-radius: 14px;
+  border-radius: var(--ui-radius);
   padding: 22px;
   min-width: 0;
 }
@@ -226,7 +226,7 @@ main.staff-portal:has(.pupil) {
   width: 52%;
   max-width: 95px;
   background: linear-gradient(#405ad2, #1d409b);
-  border-radius: 7px 7px 0 0;
+  border-radius: var(--ui-radius) var(--ui-radius) 0 0;
 }
 .pupil-chart strong {
   color: #23449d;
@@ -311,7 +311,7 @@ main.staff-portal:has(.pupil) {
   background: #2644a7;
   color: white;
   padding: 11px 19px;
-  border-radius: 9px;
+  border-radius: var(--ui-radius);
 }
 .pupil .student-thread article {
   padding: 14px;
@@ -368,7 +368,7 @@ main.staff-portal:has(.pupil) {
 .family-editor button {
   margin: 10px 0;
 }
-.pupil-top .portal-exit { display:flex; align-items:center; gap:7px; width:auto; padding:0 12px; border-radius:8px; }
+.pupil-top .portal-exit { display:flex; align-items:center; gap:7px; width:auto; padding:0 12px; border-radius:var(--ui-radius); }
 @media(max-width:740px){
   .pupil-top .portal-exit span { display:none; }
   .pupil-top .portal-exit { width:40px; padding:0; }

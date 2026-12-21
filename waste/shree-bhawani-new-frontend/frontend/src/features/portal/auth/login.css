@@ -1,0 +1,270 @@
+#root:has(.signin-card) > :is(header, footer),
+.staff-portal:has(.signin-card) > :is(.eyebrow, h1) {
+  display: none;
+}
+main.staff-portal:has(.signin-card) {
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(8px, 2dvh, 24px) 4%;
+  background:
+    linear-gradient(#092847ab, #061d35dc),
+    url("/assembly.png") center/cover;
+}
+.signin-card {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  width: min(1040px, 100%);
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 70px #00173055;
+  color: #102b49;
+  font:
+    16px/1.5 "Segoe UI",
+    sans-serif;
+}
+.school-panel {
+  background:
+    linear-gradient(180deg, #ffc33b 0%, #ffc33b 45%, #ffc33b00 77%),
+    url("/assembly.png") center bottom/100% auto no-repeat,
+    #ffc33b;
+  padding: clamp(24px, 3.3vw, 50px);
+}
+.block .school-panel a.return-school,
+.school-identity span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: #102b49;
+  font-size: 14px;
+}
+.school-identity {
+  margin: clamp(16px, 5dvh, 42px) 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.block .school-identity img {
+  width: 78px;
+  height: 82px;
+  object-fit: contain;
+  padding: 8px;
+  background: white;
+  border-radius: 14px;
+}
+.school-identity h2 {
+  font: 700 clamp(23px, 2.15vw, 31px) / 1.15 Georgia;
+  margin: 0 0 12px;
+}
+.school-facts {
+  display: flex;
+  gap: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.school-facts strong {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+  margin-top: 4px;
+}
+.school-greeting {
+  display: block;
+  margin-bottom: 5px;
+  font: 600 0.62em/1.25 "Segoe UI", sans-serif;
+}
+#root .signin-card .school-panel h2,
+#root .signin-card .school-panel .school-welcome {
+  color: var(--on-tertiary, #102b49);
+}
+.signin-card .school-welcome {
+  margin: clamp(16px, 4vh, 32px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid currentColor;
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (max-width: 860px), (max-height: 520px) {
+  .signin-card .school-welcome { display: none; }
+}
+.signin-card .login-box {
+  margin: 0;
+  max-width: none;
+  border: 0;
+  padding: clamp(18px, 4dvh, 38px) clamp(24px, 3vw, 44px);
+  min-width: 0;
+}
+.portal-icon {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background: #fff2d0;
+  color: #955500;
+  border-radius: 50%;
+  width: 62px;
+  height: 62px;
+}
+.signin-card h1 {
+  text-align: center;
+  font:
+    700 32px/1.2 "Segoe UI",
+    sans-serif;
+  margin: 15px 0 6px;
+  letter-spacing: -1px;
+}
+.signin-card .login-box p {
+  text-align: center;
+  margin: 0 0 26px;
+  color: #55677d;
+}
+.role-switch {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  background: #eef3f8;
+  border-radius: 11px;
+  margin-bottom: 24px;
+}
+.block .role-switch a {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  color: #405570;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 0;
+  border-radius: 8px;
+}
+.block .role-switch a[aria-current],
+.block .role-switch a:hover {
+  background: #102e50;
+  color: white;
+}
+.login-box label {
+  display: block;
+  font-size: 14px;
+}
+.credential {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #bccbdd;
+  border-radius: 10px;
+  padding-left: 14px;
+  margin: 7px 0 19px;
+  color: #61778c;
+}
+.credential:focus-within {
+  border-color: #b27602;
+  box-shadow: 0 0 0 3px #ffc33b42;
+}
+.credential input {
+  margin: 0;
+  flex: 1;
+  padding: 14px 6px;
+  border: 0;
+  background: transparent;
+  outline: none;
+  height: 46px;
+  min-width: 0;
+}
+.credential .show-secret,
+.login-box .auth-method {
+  background: transparent;
+  color: #244d76;
+  padding: 12px;
+  justify-content: center;
+  margin: auto;
+}
+.login-box .login-submit {
+  background: #ffc33b;
+  color: #102b49;
+  width: 100%;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 15px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+.login-box output {
+  display: block;
+  color: #a52a26;
+}
+@media (max-width: 860px) {
+
+  .signin-card {
+    grid-template-columns: 100%;
+    max-width: 500px;
+    border-radius: 17px;
+  }
+  .school-panel {
+    background: #ffc33b;
+    padding: 18px 22px;
+  }
+  .school-facts,
+  .portal-icon {
+    display: none;
+  }
+  .school-identity {
+    margin: 16px 0 0;
+    gap: 12px;
+  }
+  .school-identity h2 {
+    font-size: 20px;
+    margin: 0 0 5px;
+  }
+  .school-identity span {
+    font-size: 12px;
+  }
+  .block .school-identity img {
+    width: 52px;
+    height: 60px;
+    padding: 4px;
+  }
+  .signin-card .login-box {
+    padding: 24px 5%;
+  }
+  .signin-card h1 {
+    margin-top: 0;
+    font-size: 27px;
+  }
+  .block .role-switch a {
+    font-size: 12px;
+  }
+}
+
+#root .signin-card .login-box h1 {
+  font-size: clamp(24px, 4dvh, 32px);
+  margin: 8px 0 4px;
+}
+@media (max-height: 740px) {
+  #root .signin-card .login-box { padding-block: 14px; }
+  .portal-icon { width: 44px; height: 44px; }
+  .signin-card .login-box p, .signin-card .role-switch { margin-bottom: 10px; }
+  .signin-card .credential { margin: 4px 0 9px; }
+  .signin-card .login-submit { margin-top: 4px; padding: 12px; }
+  .signin-card .school-panel { padding-block: 16px; }
+}
+@media (max-height: 610px) {
+  .portal-icon { display: none; }
+}
+@media (max-width: 860px) and (max-height: 680px) {
+  .signin-card .school-panel { padding: 10px 16px; }
+  .school-identity { margin-top: 8px; }
+  .school-identity span, .signin-card .login-box p { display: none; }
+  .school-identity h2 { font-size: 16px; }
+}
+@media (max-height: 520px) {
+  .signin-card .login-box p, .school-identity, .school-facts { display:none; }
+  #root .signin-card .login-box { padding-block: 8px; }
+  #root .signin-card .login-box h1 { margin: 0 0 4px; font-size:20px; }
+  .signin-card .role-switch { margin-bottom: 4px; }
+  .signin-card .credential { margin: 0 0 4px; }
+}

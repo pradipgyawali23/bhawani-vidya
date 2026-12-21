@@ -1,3 +1,6 @@
+import FamilyDesk from "../academics/FamilyDesk";
+import {Payslips} from "../academics/Finance";
+import Teaching from "../academics/Teaching";
 import ModuleMenu from "../layout/ModuleMenu";
 import TeacherOffice, { officeTabs } from "./TeacherOffice";
 import React, { useEffect, useState } from "react";
@@ -99,6 +102,8 @@ export default function Teacher({ user, signOut }) {
     [msg, report] = useState(""),
     [busy, lock] = useState(false),
     [day, date] = useState(today);
+  const [register, setRegister] = useState(null);
+  const assigned = register?.courses.length > 0;
   const sample = user.email === "teacher@school.test";
   useEffect(() => {
     api("teacher/me")
@@ -144,17 +149,17 @@ export default function Teacher({ user, signOut }) {
     (e) => !e.done && ["Assignments", "Tasks"].includes(e.kind),
   );
   const metrics = [
-    ["Assigned classes", classes.length, "My Classes", "#2459bb"],
+    ["Assigned classes", assigned ? new Set(register.courses.map(c=>c.class_id)).size : classes.length, "My Classes", "#2459bb"],
     [
       "Total students",
-      classes.reduce((n, c) => n + c.size, 0),
+      assigned ? register.roster.length : classes.reduce((n, c) => n + c.size, 0),
       "Students",
       "#08765f",
     ],
     ["Today’s periods", periods.length, "Class Routine", "#aa5900"],
     [
       "Pending evaluations",
-      tasks.reduce((n, e) => n + (e.kind === "Assignments" ? e.value : 0), 0),
+      assigned ? register.answers.filter(a=>!a.feedback).length : tasks.reduce((n, e) => n + (e.kind === "Assignments" ? e.value : 0), 0),
       "Assignments",
       "#7436af",
     ],
@@ -430,7 +435,7 @@ export default function Teacher({ user, signOut }) {
           {drawer ? <X /> : <Menu />}
         </button>
         <a href="#Home">
-          <img src="/logo.png" alt="" />
+          <img src="/school-emblem.svg" alt="" />
           <span>
             Shree Bhawani Vidyapeeth<small>Teacher Management Portal</small>
           </span>
@@ -492,6 +497,9 @@ export default function Teacher({ user, signOut }) {
             ))}
           {sample && <span>Test account · Sample data</span>}
         </div>
+        {["Dashboard","Leave Requests","Messages"].includes(tab)&&<FamilyDesk teacher/>}
+        {tab==="Salary"&&<Payslips/>}
+        <Teaching tab={tab} data={register} set={setRegister}/>
         {msg && <output role="status">{msg}</output>}
         {tab === "Dashboard" ? (
           <>

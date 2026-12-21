@@ -59,6 +59,7 @@ def main():
             else:
                 raise TimeoutError("Test server startup timed out")
             checks = {
+                "academics": [py, "-m", "backend.tests.test_academics"],
                 "production": [py, "-m", "backend.tests.test_release_mode"],
                 "monitor": [py, "-m", "backend.monitor"],
                 "api": [py, "-m", "backend.test_office"],
@@ -67,6 +68,7 @@ def main():
                 **{
                     test: ["node", f"frontend/tests/{test}.mjs"]
                     for test in (
+                        "register",
                         "budget",
                         "phase1",
                         "phase2",

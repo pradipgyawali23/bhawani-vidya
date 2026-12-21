@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from psycopg.errors import UniqueViolation
 
 from ...core.config import local_access
@@ -23,8 +23,8 @@ def create_user(data: Account, actor=Depends(administrator)):
     try:
         with connect() as db:
             row = db.execute(
-                f"""INSERT INTO staff_users(name,email,role,active,password_hash)
-                VALUES (%s,%s,%s,%s,%s) RETURNING {COLUMNS}""",
+                f"""INSERT INTO staff_users(name,email,role,active,password_hash,change_required)
+                VALUES (%s,%s,%s,%s,%s,true) RETURNING {COLUMNS}""",
                 (
                     data.name,
                     data.email,
@@ -57,8 +57,16 @@ def update_user(user_id: int, data: Account, actor=Depends(administrator)):
                 )
             row = db.execute(
                 f"""UPDATE staff_users SET name=%s,email=%s,role=%s,active=%s,
-               password_hash=coalesce(%s,password_hash) WHERE id=%s RETURNING {COLUMNS}""",
-                (data.name, data.email, data.role, data.active, hashed, user_id),
+               reset_digest=NULL,reset_until=NULL,change_required=change_required OR %s,password_hash=coalesce(%s,password_hash) WHERE id=%s RETURNING {COLUMNS}""",
+                (
+                    data.name,
+                    data.email,
+                    data.role,
+                    data.active,
+                    bool(hashed),
+                    hashed,
+                    user_id,
+                ),
             ).fetchone()
             if not row:
                 raise HTTPException(404, "Account not found.")

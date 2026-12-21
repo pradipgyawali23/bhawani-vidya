@@ -18,7 +18,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 14px;
-  border-radius: 9px;
+  border-radius: var(--ui-radius);
   background: #eaf1fd;
   color: #154986;
   font-weight: 600;
@@ -159,7 +159,7 @@
 }
 .teacher .pupil-box,
 .teacher .pupil-metrics button {
-  border-radius: 10px;
+  border-radius: var(--ui-radius);
   border-color: #d7dee7;
   box-shadow: 0 1px 3px #15264508;
   padding: 18px;
@@ -203,7 +203,7 @@
 .teacher progress {
   appearance: none;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
   height: 9px;
   background: #e1e8f1;
   overflow: hidden;
@@ -213,7 +213,7 @@
 }
 .teacher progress::-webkit-progress-value {
   background: #278861;
-  border-radius: 8px;
+  border-radius: var(--ui-radius);
 }
 .teacher progress::-moz-progress-bar {
   background: #278861;

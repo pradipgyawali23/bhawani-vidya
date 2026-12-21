@@ -28,7 +28,7 @@
   gap: 8px;
   background: #eff5fc;
   border: 1px solid #d9e5f2;
-  border-radius: 12px;
+  border-radius: var(--ui-radius);
   min-width: 44px;
   min-height: 44px;
   padding: 9px;

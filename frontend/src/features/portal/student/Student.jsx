@@ -1,3 +1,5 @@
+import FamilyDesk from "../academics/FamilyDesk";
+import AcademicHistory from "../academics/History";
 import ModuleMenu from "../layout/ModuleMenu";
 import { Thread } from "./StudentEditor";
 import React, { useState, useEffect } from "react";
@@ -65,10 +67,15 @@ export default function Student({ user, signOut, msg }) {
   const [data, setData] = useState(null),
     [error, warn] = useState("");
   useEffect(() => {
-    api(parent ? "parent/me" : "student/me")
-      .then(setData)
+    let live=true;
+    const refresh=()=>api(parent ? "parent/me" : "student/me")
+      .then(result=>{if(live)setData(result)})
       .catch((e) => warn(e.message));
-  }, []);
+    refresh();
+    const timer=setInterval(()=>{if(!document.hidden)refresh()},15000);
+    window.addEventListener("focus",refresh);
+    return ()=>{live=false;clearInterval(timer);window.removeEventListener("focus",refresh)};
+  }, [parent]);
   useEffect(() => {
     api("notices?limit=4")
       .then((data) => setNews(data.items))
@@ -111,7 +118,7 @@ export default function Student({ user, signOut, msg }) {
       : "Rs. " + (r.charges - (r.paid ?? 0)).toLocaleString("en-IN");
   const metrics = [
     ["Attendance", attendance, CalendarCheck, "#08765f", "Attendance"],
-    ["Latest GPA", r.gpa ?? "—", GraduationCap, "#244dcc", "Results"],
+    [ (parent?child.history:data.history)?.some(y=>y.current_year)?"Estimated GPA":"Latest GPA", r.gpa ?? "—", GraduationCap, "#244dcc", "Results"],
     [parent ? "Outstanding fees" : "Pending fees", balance, Wallet, "#a65305", "Fees & Payments"],
     [
       parent ? "Homework" : "Assignments",
@@ -292,7 +299,7 @@ export default function Student({ user, signOut, msg }) {
           {drawer ? <X /> : <Menu />}
         </button>
         <a href="#Home">
-          <img src="/logo.png" alt="" />
+          <img src="/school-emblem.svg" alt="" />
           <span>
             Shree Bhawani Vidyapeeth
             <small>
@@ -355,6 +362,8 @@ export default function Student({ user, signOut, msg }) {
             .join(" · ")}{" "}
           {user.email.endsWith("@school.test") && <span>Test account</span>}
         </div>}
+        {parent&&<FamilyDesk key={"family"+child.id} student={child.id} history={child.history}/>}
+        <AcademicHistory key={child.id} years={parent?child.history:data.history} parent={parent} name={child.name} refresh={()=>api(parent?"parent/me":"student/me").then(setData)} tab={tab}/>
         {msg && <output>{msg}</output>}
         {home ? (
           <>

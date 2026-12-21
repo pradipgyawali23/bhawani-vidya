@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Shree Bhawani Vidyapeeth Secondary School</title>
+  <g fill="none" stroke="#062980" stroke-width="7" stroke-linejoin="miter">
+    <path d="M60 10 103.3 85H16.7Z"/>
+    <path d="M60 110 16.7 35H103.3Z"/>
+  </g>
+  <g fill="#fff" stroke="#103572" stroke-width="1.9" stroke-linejoin="round">
+    <path d="M41 52Q50 47 60 52Q70 47 79 52L81 69Q70 66 60 70Q50 66 39 69Z"/>
+    <path d="M44 49Q52 46 60 51Q68 46 76 49L78 65Q68 63 60 68Q52 63 42 65ZM60 51V68"/>
+    <path fill="none" stroke-width="1" d="M46 53q5-2 11 1m-11 2q5-2 11 1m-12 2q6-2 12 1m6-6q6-3 11-1m-11 4q6-3 11-1m-11 4q6-3 12-1"/>
+  </g>
+</svg>

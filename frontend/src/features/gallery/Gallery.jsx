@@ -1,3 +1,4 @@
+import { schoolPhoto, schoolAlbums } from "./schoolLife";
 import React, { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -25,12 +26,9 @@ const assembly = {
   ),
   caption: l("Morning assembly · Khanigaun", "बिहानको सभा · खानीगाउँ"),
 };
-const galleryHero = {
-  url: "/gallery-play.webp",
-  alt: l("Illustration of schoolchildren playing with hoops and skipping ropes", "घेरा र डोरीसँग खेलिरहेका विद्यालयका बालबालिकाको चित्र"),
-  caption: l("Playtime · Illustration", "खेल्ने समय · चित्र"),
-};
+const galleryHero = schoolPhoto(20);
 const archive = [
+  ...schoolAlbums,
   {
     id: "campus",
     category: campus,
@@ -267,7 +265,7 @@ export default function Gallery({ Viewer }) {
                   </div>
                   <div className="gallery-info">
                     <ArrowUpRight />
-                    <small>{a.category}</small>
+                    {a.category !== a.title && <small>{a.category}</small>}
                     <h3>{a.title}</h3>
                     <p>{a.body}</p>
                   </div>
@@ -300,7 +298,7 @@ export default function Gallery({ Viewer }) {
                 key={file.id || file.url + i}
                 onClick={() => display(title, photos, i)}
               >
-                <Photo file={file} />
+                <Photo file={file} large={compact} />
                 <span>{file.alt || file.caption || title}</span>
               </button>
             ))}
