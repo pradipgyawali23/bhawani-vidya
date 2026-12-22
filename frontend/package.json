@@ -8,6 +8,7 @@
     "test:phase2": "cd .. && node frontend/tests/phase2.mjs"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.7",
     "lucide-react": "^0.575.0",
     "pdfjs-dist": "^5.7.284",
     "react": "^19",
