@@ -6,13 +6,13 @@ import bcrypt
 import jwt
 from fastapi import HTTPException
 
-from ..core.config import local_access
+from ..core.config import JWT_ALGORITHM, TOKEN_MINUTES, local_access, signing_key
 from ..database.session import query
 from .local import WEB_PORT
 
 COOKIE = f"school_session_{WEB_PORT}"
 
-LIFETIME = 8 * 3600
+LIFETIME = TOKEN_MINUTES * 60
 
 LOCAL = {"id": None, "name": "Local administrator", "role": "admin", "email": "local"}
 
@@ -28,7 +28,7 @@ def local_key(value):
 def throttle(request, scope, limit, seconds=900):
     address = request.client.host if request.client else "unknown"
     bucket = sha256(
-        (scope + address + os.environ["SESSION_SECRET"]).encode()
+        (scope + address + signing_key()).encode()
     ).hexdigest()
     count = query(
         """INSERT INTO attempts(bucket,hits,expires) VALUES (%s,1,now()+%s*interval '1 second')
@@ -50,8 +50,8 @@ def session_id(request):
     try:
         return jwt.decode(
             request.cookies.get(COOKIE, ""),
-            os.environ["SESSION_SECRET"],
-            algorithms=["HS256"],
+            signing_key(),
+            algorithms=[JWT_ALGORITHM],
             options={"require": ["exp", "jti"]},
         )["jti"]
     except jwt.InvalidTokenError:

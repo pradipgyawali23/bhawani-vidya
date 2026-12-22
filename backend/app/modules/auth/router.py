@@ -1,4 +1,3 @@
-import os
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
@@ -6,7 +5,7 @@ import bcrypt
 import jwt
 from fastapi import APIRouter, HTTPException, Request, Response
 
-from ...core.config import local_access, production
+from ...core.config import JWT_ALGORITHM, local_access, production, signing_key
 from ...core.dependencies import identity
 from ...core.security import (
     COOKIE,
@@ -88,8 +87,8 @@ def login(data: Login, request: Request, response: Response):
         audit(db, actor, "Signed in", "Account", actor["id"])
     token = jwt.encode(
         {"jti": str(sid), "exp": expires},
-        os.environ["SESSION_SECRET"],
-        algorithm="HS256",
+        signing_key(),
+        algorithm=JWT_ALGORITHM,
     )
     response.set_cookie(
         COOKIE,

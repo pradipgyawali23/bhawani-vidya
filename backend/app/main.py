@@ -6,8 +6,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
@@ -40,12 +40,9 @@ async def housekeeping():
 
 @asynccontextmanager
 async def lifespan(app):
+    config.validate()
     if not production:
         configure_local()
-    if len(os.getenv("SESSION_SECRET", "")) < 32:
-        raise RuntimeError("Set SESSION_SECRET to at least 32 characters.")
-    if production and (not public_url.startswith("https://") or not urlsplit(public_url).hostname):
-        raise RuntimeError("Set PUBLIC_URL to the school HTTPS origin.")
     with connect() as db:
         initialize(db)
     cleanup()
@@ -71,7 +68,8 @@ app.add_middleware(
     allowed_hosts=[
         host for host in [
             urlsplit(public_url).hostname,
-            "bhawani-backend.vercel.app",
+            urlsplit(config.BACKEND_URL).hostname,
+            os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
             os.getenv("VERCEL_URL"),
         ] if host
     ]
@@ -83,11 +81,7 @@ app.add_middleware(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://frontend-lac-nu-46.vercel.app",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=sorted(config.CORS_ORIGINS),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

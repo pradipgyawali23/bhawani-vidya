@@ -1,22 +1,13 @@
 from fastapi import Request
 from fastapi.responses import JSONResponse
 
-from ..core.config import PUBLIC_URL, production
-from ..core.local import settings
+from ..core.config import CORS_ORIGINS, production
 
 
 async def headers(request: Request, call_next):
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         origin = request.headers.get("origin")
-        permitted = (
-            {PUBLIC_URL}
-            if production()
-            else {
-                str(request.base_url).rstrip("/"),
-                f"http://localhost:{settings['vite']}",
-                f"http://127.0.0.1:{settings['vite']}",
-            }
-        )
+        permitted = CORS_ORIGINS if production() else CORS_ORIGINS | {str(request.base_url).rstrip("/")}
         if (origin and origin not in permitted) or request.headers.get(
             "sec-fetch-site"
         ) == "cross-site":

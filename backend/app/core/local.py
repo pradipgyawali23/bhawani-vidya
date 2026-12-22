@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[3]
 local = ROOT / ".local"
 settings_path = ROOT / "local-settings.json"
 
-if settings_path.exists() and os.getenv("VERCEL") != "1" and os.getenv("ENVIRONMENT") != "production":
+if (
+    settings_path.exists()
+    and os.getenv("VERCEL") != "1"
+    and os.getenv("ENVIRONMENT") != "production"
+):
     settings = json.loads(settings_path.read_text())
 else:
     settings = {}
@@ -30,6 +34,18 @@ def secret(name):
 def database():
     if os.getenv("DATABASE_URL"):
         return
+    if os.getenv("VERCEL") == "1" or os.getenv("ENVIRONMENT") in {
+        "production",
+        "staging",
+    }:
+        raise RuntimeError("Set DATABASE_URL on the backend host")
+    password = start_postgres()
+    os.environ["DATABASE_URL"] = (
+        f"postgresql://school:{password}@127.0.0.1:{PG_PORT}/postgres"
+    )
+
+
+def start_postgres():
     binary = Path(os.getenv("PG_BIN", "C:/Program Files/PostgreSQL/18/bin"))
     data = local / "postgres"
     password = secret("db.key")
@@ -62,16 +78,16 @@ def database():
             ],
             check=True,
         )
-    os.environ["DATABASE_URL"] = (
-        f"postgresql://school:{password}@127.0.0.1:{PG_PORT}/postgres"
-    )
+    return password
 
 
 def configure_local():
-    if os.getenv("VERCEL") == "1" or os.getenv("ENVIRONMENT") == "production" or os.getenv("DATABASE_URL"):
+    from .config import production
+
+    if production() or os.getenv("START_LOCAL_POSTGRES") != "1":
         return
-    database()
-    if not os.getenv("ADMIN_KEY"):
-        os.environ["ADMIN_KEY"] = secret("admin.key")
-    if not os.getenv("SESSION_SECRET"):
-        os.environ["SESSION_SECRET"] = secret("session.key")
+    from urllib.parse import urlsplit
+
+    url = urlsplit(os.getenv("DATABASE_URL", ""))
+    if url.hostname == "127.0.0.1" and url.port == PG_PORT:
+        start_postgres()

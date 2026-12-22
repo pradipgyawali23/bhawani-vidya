@@ -54,9 +54,10 @@ def main():
     parser.add_argument("--rotate", action="store_true", help="Remove own archives older than 14 days")
     parser.add_argument("--directory", type=Path, default=Path(".local/backups"))
     args = parser.parse_args()
+    from ..core.local import configure_local
+    configure_local()
     if not os.getenv("DATABASE_URL"):
         import run
-
         run.database()
     os.umask(0o077)
     print(backup(os.environ["DATABASE_URL"], args.directory, args.rotate))

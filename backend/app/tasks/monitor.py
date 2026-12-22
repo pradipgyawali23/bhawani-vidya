@@ -1,6 +1,5 @@
 """Exit nonzero if the homepage, browser build or database health check is unavailable."""
 
-import os
 import re
 
 import httpx
@@ -18,7 +17,9 @@ def check(url):
 
 
 def main():
-    check(os.environ["PUBLIC_URL"])
+    from ..core.config import PUBLIC_URL
+
+    check(PUBLIC_URL)
 
 
 if __name__ == "__main__":

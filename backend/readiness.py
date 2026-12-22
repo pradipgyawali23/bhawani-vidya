@@ -10,7 +10,7 @@ from backend.app.services.email import alert_address
 
 def inspect():
     env = os.environ
-    origin = urlsplit(env.get("PUBLIC_URL", ""))
+    origin = urlsplit(env.get("FRONTEND_URL") or env.get("PUBLIC_URL", ""))
     yield "Production mode", env.get("ENVIRONMENT") == "production"
     yield (
         "HTTPS public origin",
@@ -26,7 +26,7 @@ def inspect():
         ),
     )
     yield "Development administrator key absent", not env.get("ADMIN_KEY")
-    yield "Session secret length", len(env.get("SESSION_SECRET", "")) >= 32
+    yield "Session secret length", len(env.get("JWT_SECRET_KEY") or env.get("SESSION_SECRET", "")) >= 32
     yield (
         "SMTP and alert addresses configured",
         bool(alert_address())

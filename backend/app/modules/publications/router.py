@@ -1,4 +1,3 @@
-import os
 import re
 from datetime import UTC, date
 from email.utils import format_datetime
@@ -6,6 +5,7 @@ from xml.etree import ElementTree as ET
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 
+from ...core.config import PUBLIC_URL
 from ...database.session import connect, query
 from ...modules.cms.service import NOTICE_ORDER, ORDER, enrich
 
@@ -99,7 +99,7 @@ def element(parent, tag, value):
 def feed(request: Request):
     root = ET.Element("rss", version="2.0")
     channel = ET.SubElement(root, "channel")
-    base = os.getenv("PUBLIC_URL", str(request.base_url)).rstrip("/")
+    base = PUBLIC_URL
     element(channel, "title", "Shree Bhawani Vidyapeeth Secondary School")
     element(channel, "link", base + "/#Notices")
     element(channel, "description", "School notices from Khanigaun, Phalewas, Parbat")

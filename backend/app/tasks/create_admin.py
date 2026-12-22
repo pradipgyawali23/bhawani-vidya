@@ -3,6 +3,7 @@
 import os
 from getpass import getpass
 
+from ..core.local import configure_local
 from ..database.init_db import initialize
 from ..database.session import connect
 from ..modules.users.router import create_user
@@ -10,6 +11,7 @@ from ..modules.users.schema import Account
 
 
 def main():
+    configure_local()
     if not os.getenv("DATABASE_URL"):
         import run
 

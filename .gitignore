@@ -16,4 +16,7 @@ __pycache__/
 
 backend/venv/
 .vercel
-.env*
+*.pyc
+venv/
+secrets/
+*.backup
