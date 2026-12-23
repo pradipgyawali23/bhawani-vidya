@@ -20,3 +20,6 @@ backend/venv/
 venv/
 secrets/
 *.backup
+*.zip
+/waste/
+/frontend/gallery/

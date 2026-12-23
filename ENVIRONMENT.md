@@ -48,7 +48,7 @@ Use two projects. Set the following in Settings > Environment Variables for each
 - VITE_APP_ENV=production (preview for preview deployments)
 - VITE_API_BASE_URL=https://api.school.example.org (the backend origin without /api)
 
-Replace the example domains. Vite and vercel.ts proxy /api and /rss.xml so login cookies, uploads and links remain same-origin. A standalone dist upload to another host requires equivalent reverse proxy rules. Check /api/health on both hosts, then sign in and out on the frontend. A local build alone does not validate Vercel routing.
+Replace the example domains. Vite and middleware.ts proxy /api and /rss.xml so login cookies, uploads and links remain same-origin. A standalone dist upload to another host requires equivalent reverse proxy rules. Check /api/health on both hosts, then sign in and out on the frontend. A local build alone does not validate Vercel routing.
 
 ## Migration and security
 

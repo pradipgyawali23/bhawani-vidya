@@ -16,3 +16,6 @@ venv/
 **/*.backup
 *.dump
 **/*.dump
+*.zip
+/waste/
+/frontend/gallery/
