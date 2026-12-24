@@ -18,10 +18,12 @@
     "vite": "^7"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "playwright-core": "^1.66.0",
     "prettier": "^3.6.2",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
   }
 }
